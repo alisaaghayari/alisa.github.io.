@@ -1,0 +1,2926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Apps - Premium App Collection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .app-button {
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .app-button:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .typing-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #6b7280;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        @media (max-width: 600px) {
+      .app-button {
+        flex: 1 1 100%;
+      }
+    }
+    @media (max-width: 600px) {
+      .app-button:hover {
+        flex: 1 1 100%;
+      }
+    }
+    @media (max-width: 600px) {
+      .floating-animation {
+        flex: 1 1 100%;
+      }
+    }
+    @media (max-width: 600px) {
+      .gradient-bg {
+        flex: 1 1 100%;
+      }
+    }
+    @media (max-width: 600px) {
+      .pulse-animation {
+        flex: 1 1 100%;
+      }
+    }
+    @media (max-width: 600px) {
+      .typing-dot {
+        flex: 1 1 100%;
+      }
+    }
+    @media (max-width: 600px) {
+      .typing-dot:nth-child(1) {
+        flex: 1 1 100%;
+      }
+    }
+    @media (max-width: 600px) {
+      .typing-dot:nth-child(2) {
+        flex: 1 1 100%;
+      }
+    }
+    @media (max-width: 600px) {
+      .box {
+        flex: 1 1 100%;
+      }
+    }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Header -->
+    <header class="text-center py-12">
+        <div class="floating-animation">
+            <h1 class="text-6xl font-bold text-white mb-4">A Apps</h1>
+            <p class="text-xl text-white/80 max-w-2xl mx-auto px-4">
+                Discover amazing applications designed to enhance your digital experience
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 pb-16">
+        <!-- Apps Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 max-w-7xl mx-auto">
+            <!-- App Button 1 - AI Assistant -->
+            <button class="app-button rounded-2xl p-6 text-center group" onclick="openAIApp()">
+                <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">🤖</div>
+                <h3 class="text-white font-semibold text-lg mb-2">AI Assistant</h3>
+                <p class="text-white/70 text-sm">Chat with AI intelligence</p>
+            </button>
+
+            <!-- App Button 2 -->
+            <button class="app-button rounded-2xl p-6 text-center group" onclick="openApp('Music Player')">
+                <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">🎵</div>
+                <h3 class="text-white font-semibold text-lg mb-2">Music Player</h3>
+                <p class="text-white/70 text-sm">Stream your favorite music</p>
+            </button>
+
+            <!-- App Button 3 -->
+            <button class="app-button rounded-2xl p-6 text-center group" onclick="openApp('Task Manager')">
+                <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">✅</div>
+                <h3 class="text-white font-semibold text-lg mb-2">Task Manager</h3>
+                <p class="text-white/70 text-sm">Organize your daily tasks</p>
+            </button>
+
+            <!-- App Button 4 -->
+            <button class="app-button rounded-2xl p-6 text-center group" onclick="openApp('Weather App')">
+                <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">🌤️</div>
+                <h3 class="text-white font-semibold text-lg mb-2">Weather App</h3>
+                <p class="text-white/70 text-sm">Check weather forecasts</p>
+            </button>
+
+            <!-- App Button 5 -->
+            <button class="app-button rounded-2xl p-6 text-center group" onclick="openApp('Calculator')">
+                <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">🧮</div>
+                <h3 class="text-white font-semibold text-lg mb-2">Calculator</h3>
+                <p class="text-white/70 text-sm">Perform quick calculations</p>
+            </button>
+
+            <!-- App Button 6 -->
+            <button class="app-button rounded-2xl p-6 text-center group" onclick="openApp('Notes App')">
+                <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">📝</div>
+                <h3 class="text-white font-semibold text-lg mb-2">Notes App</h3>
+                <p class="text-white/70 text-sm">Write and save your notes</p>
+            </button>
+
+            <!-- App Button 7 -->
+            <button class="app-button rounded-2xl p-6 text-center group" onclick="openApp('File Manager')">
+                <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">📁</div>
+                <h3 class="text-white font-semibold text-lg mb-2">File Manager</h3>
+                <p class="text-white/70 text-sm">Manage your files easily</p>
+            </button>
+
+            <!-- App Button 8 -->
+            <button class="app-button rounded-2xl p-6 text-center group" onclick="openApp('Calendar')">
+                <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">📅</div>
+                <h3 class="text-white font-semibold text-lg mb-2">Calendar</h3>
+                <p class="text-white/70 text-sm">Schedule your events</p>
+            </button>
+
+            <!-- App Button 9 -->
+            <button class="app-button rounded-2xl p-6 text-center group" onclick="openChatApp()">
+                <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">💬</div>
+                <h3 class="text-white font-semibold text-lg mb-2">Chat App</h3>
+                <p class="text-white/70 text-sm">Connect with friends</p>
+            </button>
+
+            <!-- App Button 10 -->
+            <button class="app-button rounded-2xl p-6 text-center group" onclick="openApp('Settings')">
+                <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">⚙️</div>
+                <h3 class="text-white font-semibold text-lg mb-2">Settings</h3>
+                <p class="text-white/70 text-sm">Customize your experience</p>
+            </button>
+        </div>
+
+        <!-- Feature Section -->
+        <div class="mt-16 text-center">
+            <div class="app-button rounded-3xl p-8 max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-white mb-4">Why Choose A Apps?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                    <div class="text-center">
+                        <div class="text-3xl mb-3 pulse-animation">🚀</div>
+                        <h3 class="text-white font-semibold mb-2">Fast Performance</h3>
+                        <p class="text-white/70 text-sm">Lightning-fast apps optimized for speed</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl mb-3 pulse-animation">🔒</div>
+                        <h3 class="text-white font-semibold mb-2">Secure & Private</h3>
+                        <p class="text-white/70 text-sm">Your data is protected with top security</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl mb-3 pulse-animation">✨</div>
+                        <h3 class="text-white font-semibold mb-2">Beautiful Design</h3>
+                        <p class="text-white/70 text-sm">Stunning interfaces that delight users</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notification Modal -->
+    <div id="notification" class="fixed top-4 right-4 bg-white rounded-lg shadow-2xl p-4 transform translate-x-full transition-transform duration-300 z-50">
+        <div class="flex items-center space-x-3">
+            <div class="text-2xl">🎉</div>
+            <div>
+                <h4 class="font-semibold text-gray-800">App Launched!</h4>
+                <p id="notification-text" class="text-gray-600 text-sm"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openApp(appName) {
+            // Hide main page
+            document.querySelector('header').style.display = 'none';
+            document.querySelector('main').style.display = 'none';
+            
+            // Create app interface based on app name
+            let appInterface;
+            
+            switch(appName) {
+                case 'Music Player':
+                    appInterface = createMusicPlayer();
+                    break;
+                case 'Task Manager':
+                    appInterface = createTaskManager();
+                    break;
+                case 'Weather App':
+                    appInterface = createWeatherApp();
+                    break;
+                case 'Calculator':
+                    appInterface = createCalculator();
+                    break;
+                case 'Notes App':
+                    appInterface = createNotesApp();
+                    break;
+                case 'File Manager':
+                    appInterface = createFileManager();
+                    break;
+                case 'Calendar':
+                    appInterface = createCalendar();
+                    document.body.appendChild(appInterface);
+                    setTimeout(() => generateCalendar(), 100);
+                    return;
+                case 'Settings':
+                    appInterface = createSettings();
+                    break;
+                default:
+                    return;
+            }
+            
+            document.body.appendChild(appInterface);
+        }
+
+        function openChatApp() {
+            // Hide main page
+            document.querySelector('header').style.display = 'none';
+            document.querySelector('main').style.display = 'none';
+            
+            // Check if user is logged in
+            const currentUser = localStorage.getItem('chatAppUser');
+            
+            if (!currentUser) {
+                // Show login screen
+                const loginInterface = document.createElement('div');
+                loginInterface.id = 'chatInterface';
+                loginInterface.className = 'h-screen flex flex-col bg-gradient-to-br from-green-500 to-teal-600';
+                loginInterface.innerHTML = `
+                    <header class="bg-white/20 text-white p-4 backdrop-blur-sm">
+                        <div class="flex items-center justify-between max-w-4xl mx-auto">
+                            <button onclick="goBackToApps()" class="hover:bg-white/20 p-2 rounded-lg transition-colors">
+                                ← Back to A Apps
+                            </button>
+                            <h1 class="text-xl font-semibold">💬 Chat App</h1>
+                            <div class="w-10"></div>
+                        </div>
+                    </header>
+                    
+                    <div class="flex-1 flex items-center justify-center p-6">
+                        <div class="bg-white rounded-2xl shadow-xl p-8 max-w-md w-full">
+                            <div class="text-center mb-8">
+                                <div class="text-6xl mb-4">💬</div>
+                                <h2 class="text-2xl font-bold text-gray-800 mb-2">Welcome to Chat App</h2>
+                                <p class="text-gray-600">Create an account or sign in to start chatting</p>
+                            </div>
+                            
+                            <div id="loginForm">
+                                <div class="space-y-4 mb-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+                                        <input id="loginName" type="text" placeholder="Enter your name" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                        <input id="loginPhone" type="tel" placeholder="Enter your phone number" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                                    </div>
+                                </div>
+                                
+                                <button onclick="loginUser()" class="w-full bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition-colors font-semibold mb-4">
+                                    Create Account & Sign In
+                                </button>
+                                
+                                <div class="text-center">
+                                    <p class="text-sm text-gray-600 mb-4">Already have an account?</p>
+                                    <button onclick="showExistingUsers()" class="text-green-500 hover:text-green-700 font-medium">
+                                        Select Existing Account
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div id="existingUsers" class="hidden">
+                                <h3 class="text-lg font-semibold mb-4 text-gray-800">Select Your Account</h3>
+                                <div id="usersList" class="space-y-2 mb-4 max-h-48 overflow-y-auto">
+                                    <!-- Existing users will be listed here -->
+                                </div>
+                                <button onclick="showLoginForm()" class="w-full bg-gray-500 text-white py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                                    ← Back to Create Account
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(loginInterface);
+                
+                // Add Enter key support
+                setTimeout(() => {
+                    const nameInput = document.getElementById('loginName');
+                    const phoneInput = document.getElementById('loginPhone');
+                    
+                    if (nameInput) {
+                        nameInput.addEventListener('keypress', function(e) {
+                            if (e.key === 'Enter') {
+                                if (phoneInput) phoneInput.focus();
+                            }
+                        });
+                    }
+                    
+                    if (phoneInput) {
+                        phoneInput.addEventListener('keypress', function(e) {
+                            if (e.key === 'Enter') {
+                                loginUser();
+                            }
+                        });
+                    }
+                }, 100);
+                
+            } else {
+                // User is logged in, show chat interface
+                const chatInterface = createChatApp();
+                document.body.appendChild(chatInterface);
+            }
+        }
+
+        function loginUser() {
+            const nameInput = document.getElementById('loginName');
+            const phoneInput = document.getElementById('loginPhone');
+            
+            if (!nameInput || !phoneInput) return;
+            
+            const name = nameInput.value.trim();
+            const phone = phoneInput.value.trim();
+            
+            if (!name || !phone) {
+                alert('Please enter your name and phone number');
+                return;
+            }
+            
+            // Create user object
+            const user = {
+                id: 'user_' + Date.now(),
+                name: name,
+                phone: phone,
+                avatar: getRandomAvatar(),
+                joinDate: new Date().toISOString()
+            };
+            
+            // Save to localStorage
+            localStorage.setItem('chatAppUser', JSON.stringify(user));
+            
+            // Add to users list
+            let allUsers = JSON.parse(localStorage.getItem('chatAppUsers') || '[]');
+            allUsers.push(user);
+            localStorage.setItem('chatAppUsers', JSON.stringify(allUsers));
+            
+            // Remove login interface and show chat
+            document.getElementById('chatInterface').remove();
+            openChatApp();
+            
+            // Show welcome message
+            setTimeout(() => {
+                alert(`Welcome ${name}! You can now chat with others.`);
+            }, 500);
+        }
+
+        function showExistingUsers() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('existingUsers').classList.remove('hidden');
+            
+            const allUsers = JSON.parse(localStorage.getItem('chatAppUsers') || '[]');
+            const usersList = document.getElementById('usersList');
+            
+            if (allUsers.length === 0) {
+                usersList.innerHTML = '<p class="text-gray-500 text-center py-4">No users registered yet</p>';
+                return;
+            }
+            
+            usersList.innerHTML = allUsers.map(user => `
+                <div onclick="selectExistingUser('${user.id}')" class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                    <div class="w-10 h-10 ${user.avatar} rounded-full flex items-center justify-center text-white">👤</div>
+                    <div class="flex-1">
+                        <div class="font-semibold">${user.name}</div>
+                        <div class="text-sm text-gray-500">${user.phone}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showLoginForm() {
+            document.getElementById('existingUsers').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+        }
+
+        function selectExistingUser(userId) {
+            const allUsers = JSON.parse(localStorage.getItem('chatAppUsers') || '[]');
+            const user = allUsers.find(u => u.id === userId);
+            
+            if (user) {
+                localStorage.setItem('chatAppUser', JSON.stringify(user));
+                document.getElementById('chatInterface').remove();
+                openChatApp();
+            }
+        }
+
+        function getRandomAvatar() {
+            const colors = ['bg-red-500', 'bg-blue-500', 'bg-green-500', 'bg-purple-500', 'bg-pink-500', 'bg-yellow-500', 'bg-indigo-500', 'bg-teal-500'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function openAIApp() {
+            // Hide main page and show AI chat
+            document.querySelector('header').style.display = 'none';
+            document.querySelector('main').style.display = 'none';
+            
+            // Create AI chat interface
+            const aiInterface = document.createElement('div');
+            aiInterface.id = 'aiInterface';
+            aiInterface.className = 'h-screen flex flex-col';
+            aiInterface.innerHTML = `
+                <!-- AI Header -->
+                <header class="gradient-bg text-white p-4 shadow-lg">
+                    <div class="flex items-center justify-between max-w-4xl mx-auto">
+                        <div class="flex items-center space-x-3">
+                            <button onclick="goBackToApps()" class="hover:bg-white/20 p-2 rounded-lg transition-colors">
+                                ← Back to A Apps
+                            </button>
+                            <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                                🤖
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-semibold">AI Assistant</h1>
+                                <p class="text-sm text-white/80">Online • Ready to help</p>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="hover:bg-white/20 p-2 rounded-lg transition-colors" title="Voice Call">📞</button>
+                            <button class="hover:bg-white/20 p-2 rounded-lg transition-colors" title="Video Call">📹</button>
+                            <button class="hover:bg-white/20 p-2 rounded-lg transition-colors" title="Settings">⚙️</button>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Chat Messages -->
+                <div id="aiChatContainer" class="flex-1 overflow-y-auto p-4 space-y-4 max-w-4xl mx-auto w-full bg-gray-50">
+                    <!-- Welcome Message -->
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-sm">
+                            🤖
+                        </div>
+                        <div class="bg-white rounded-2xl rounded-tl-md p-4 shadow-sm max-w-md border">
+                            <p class="text-gray-800">Hello! I'm your AI Assistant. I can help you with questions, creative tasks, problem-solving, and much more. What would you like to know today?</p>
+                            <span class="text-xs text-gray-500 mt-2 block">Just now</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div id="aiTypingIndicator" class="hidden px-4 pb-2 max-w-4xl mx-auto w-full bg-gray-50">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-sm">
+                            🤖
+                        </div>
+                        <div class="bg-white rounded-2xl rounded-tl-md p-4 shadow-sm border">
+                            <div class="flex space-x-1">
+                                <div class="typing-dot"></div>
+                                <div class="typing-dot"></div>
+                                <div class="typing-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="border-t bg-white p-4">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="flex items-end space-x-3">
+                            <button class="p-3 text-gray-500 hover:text-gray-700 transition-colors" title="Attach File">
+                                📎
+                            </button>
+                            <div class="flex-1 relative">
+                                <textarea 
+                                    id="aiMessageInput" 
+                                    placeholder="Type your message here..." 
+                                    class="w-full p-3 border border-gray-300 rounded-2xl resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    rows="1"
+                                    onkeypress="handleAIKeyPress(event)"
+                                ></textarea>
+                            </div>
+                            <button 
+                                onclick="sendAIMessage()" 
+                                class="p-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-full hover:from-blue-600 hover:to-purple-700 transition-all transform hover:scale-105"
+                                title="Send Message"
+                            >
+                                ➤
+                            </button>
+                            <button class="p-3 text-gray-500 hover:text-gray-700 transition-colors" title="Voice Message">
+                                🎤
+                            </button>
+                        </div>
+                        
+                        <!-- Quick Actions -->
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            <button onclick="quickAIMessage('What can you help me with?')" class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 transition-colors">
+                                💡 What can you do?
+                            </button>
+                            <button onclick="quickAIMessage('Tell me a joke')" class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 transition-colors">
+                                😄 Tell me a joke
+                            </button>
+                            <button onclick="quickAIMessage('Help me write an email')" class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 transition-colors">
+                                ✉️ Write an email
+                            </button>
+                            <button onclick="quickAIMessage('Explain quantum physics')" class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm hover:bg-gray-200 transition-colors">
+                                🔬 Explain science
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(aiInterface);
+            
+            // Focus on input
+            setTimeout(() => {
+                document.getElementById('aiMessageInput').focus();
+            }, 100);
+        }
+
+        function goBackToApps() {
+            // Remove any app interface
+            const interfaces = ['aiInterface', 'musicInterface', 'taskInterface', 'weatherInterface', 'calcInterface', 'notesInterface', 'fileInterface', 'calendarInterface', 'chatInterface', 'settingsInterface'];
+            interfaces.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) element.remove();
+            });
+            
+            // Show main page
+            document.querySelector('header').style.display = 'block';
+            document.querySelector('main').style.display = 'block';
+        }
+
+        function createChatApp() {
+            const chatInterface = document.createElement('div');
+            chatInterface.id = 'chatInterface';
+            chatInterface.className = 'h-screen flex flex-col bg-gradient-to-br from-green-500 to-teal-600';
+            
+            const currentUser = JSON.parse(localStorage.getItem('chatAppUser'));
+            
+            chatInterface.innerHTML = `
+                <header class="bg-white/20 text-white p-4 backdrop-blur-sm">
+                    <div class="flex items-center justify-between max-w-4xl mx-auto">
+                        <button onclick="goBackToApps()" class="hover:bg-white/20 p-2 rounded-lg transition-colors">
+                            ← Back to A Apps
+                        </button>
+                        <h1 class="text-xl font-semibold">💬 Chat App</h1>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-sm">Welcome, ${currentUser.name}!</span>
+                            <button onclick="showUserMenu()" class="bg-white/20 px-3 py-1 rounded-lg hover:bg-white/30 transition-colors">👤</button>
+                            <button onclick="findUsers()" class="bg-white/20 px-4 py-2 rounded-lg hover:bg-white/30 transition-colors">Find Users</button>
+                        </div>
+                    </div>
+                </header>
+                
+                <div class="flex-1 flex max-w-4xl mx-auto w-full">
+                    <div class="w-1/3 bg-white/10 backdrop-blur-sm p-4">
+                        <h3 class="text-white font-semibold mb-4">Chats</h3>
+                        <div id="chatList" class="space-y-3">
+                            <div class="text-white/70 text-center py-8">
+                                <div class="text-4xl mb-2">💬</div>
+                                <p>No chats started yet</p>
+                                <p class="text-sm mt-2">Use "Find Users" button to start</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-1 bg-white flex flex-col">
+                        <div class="flex-1 flex items-center justify-center text-gray-500">
+                            <div class="text-center">
+                                <div class="text-6xl mb-4">💬</div>
+                                <h3 class="text-xl font-semibold mb-2">Select a chat</h3>
+                                <p>Use "Find Users" button to start chatting</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return chatInterface;
+        }
+
+        function findUsers() {
+            const allUsers = JSON.parse(localStorage.getItem('chatAppUsers') || '[]');
+            const currentUser = JSON.parse(localStorage.getItem('chatAppUser'));
+            const otherUsers = allUsers.filter(user => user.id !== currentUser.id);
+            
+            if (otherUsers.length === 0) {
+                alert('No users found! Ask your mom to create an account first!');
+                return;
+            }
+            
+            // Create users list modal
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl p-6 max-w-md w-full mx-4">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold">Find Users</h3>
+                        <button onclick="this.closest('.fixed').remove()" class="text-gray-500 hover:text-gray-700">✕</button>
+                    </div>
+                    <div class="space-y-3 max-h-64 overflow-y-auto">
+                        ${otherUsers.map(user => `
+                            <div onclick="startChatWithUser('${user.id}'); this.closest('.fixed').remove();" class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
+                                <div class="w-10 h-10 ${user.avatar} rounded-full flex items-center justify-center text-white">👤</div>
+                                <div class="flex-1">
+                                    <div class="font-semibold">${user.name}</div>
+                                    <div class="text-sm text-gray-500">${user.phone}</div>
+                                </div>
+                                <button class="bg-green-500 text-white px-3 py-1 rounded text-sm hover:bg-green-600">Chat</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        function startChatWithUser(userId) {
+            const allUsers = JSON.parse(localStorage.getItem('chatAppUsers') || '[]');
+            const user = allUsers.find(u => u.id === userId);
+            
+            if (user) {
+                // Remove the current chat interface and create a new one with the chat
+                document.getElementById('chatInterface').remove();
+                
+                const chatInterface = document.createElement('div');
+                chatInterface.id = 'chatInterface';
+                chatInterface.className = 'h-screen flex flex-col bg-gradient-to-br from-green-500 to-teal-600';
+                
+                const currentUser = JSON.parse(localStorage.getItem('chatAppUser'));
+                
+                chatInterface.innerHTML = `
+                    <header class="bg-white/20 text-white p-4 backdrop-blur-sm">
+                        <div class="flex items-center justify-between max-w-4xl mx-auto">
+                            <button onclick="goBackToApps()" class="hover:bg-white/20 p-2 rounded-lg transition-colors">
+                                ← Back to A Apps
+                            </button>
+                            <h1 class="text-xl font-semibold">💬 Chat App</h1>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-sm">Welcome, ${currentUser.name}!</span>
+                                <button onclick="showUserMenu()" class="bg-white/20 px-3 py-1 rounded-lg hover:bg-white/30 transition-colors">👤</button>
+                                <button onclick="findUsers()" class="bg-white/20 px-4 py-2 rounded-lg hover:bg-white/30 transition-colors">Find Users</button>
+                            </div>
+                        </div>
+                    </header>
+                    
+                    <div class="flex-1 flex max-w-4xl mx-auto w-full">
+                        <div class="w-1/3 bg-white/10 backdrop-blur-sm p-4">
+                            <h3 class="text-white font-semibold mb-4">Chats</h3>
+                            <div id="chatList" class="space-y-3">
+                                <div onclick="selectChat('${userId}')" class="flex items-center space-x-3 p-3 bg-white/20 rounded-lg cursor-pointer hover:bg-white/30 transition-colors chat-item active" data-chat="${userId}">
+                                    <div class="w-10 h-10 ${user.avatar} rounded-full flex items-center justify-center text-white">👤</div>
+                                    <div class="flex-1">
+                                        <div class="text-white font-semibold">${user.name}</div>
+                                        <div class="text-white/70 text-sm">Start chatting...</div>
+                                    </div>
+                                    <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-1 bg-white flex flex-col">
+                            <div class="p-4 border-b flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div id="currentChatAvatar" class="w-10 h-10 ${user.avatar} rounded-full flex items-center justify-center text-white">👤</div>
+                                    <div>
+                                        <div id="currentChatName" class="font-semibold">${user.name}</div>
+                                        <div id="currentChatStatus" class="text-sm text-green-500">Online</div>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="makeCall()" class="p-2 hover:bg-gray-100 rounded-lg transition-colors" title="Voice Call">📞</button>
+                                    <button onclick="makeVideoCall()" class="p-2 hover:bg-gray-100 rounded-lg transition-colors" title="Video Call">📹</button>
+                                    <button onclick="showChatInfo()" class="p-2 hover:bg-gray-100 rounded-lg transition-colors" title="Chat Info">ℹ️</button>
+                                </div>
+                            </div>
+                            
+                            <div id="chatMessages" class="flex-1 p-4 space-y-4 overflow-y-auto bg-gray-50">
+                                <div class="text-center text-gray-500 py-4">
+                                    <div class="text-4xl mb-2">👋</div>
+                                    <p>Chat with ${user.name} started!</p>
+                                    <p class="text-sm">Send your first message</p>
+                                </div>
+                            </div>
+                            
+                            <div id="typingIndicator" class="hidden px-4 py-2 bg-gray-50">
+                                <div class="flex items-center space-x-2 text-gray-500">
+                                    <div class="flex space-x-1">
+                                        <div class="typing-dot"></div>
+                                        <div class="typing-dot"></div>
+                                        <div class="typing-dot"></div>
+                                    </div>
+                                    <span class="text-sm">${user.name} is typing...</span>
+                                </div>
+                            </div>
+                            
+                            <div class="p-4 border-t bg-white">
+                                <div class="flex items-center space-x-3">
+                                    <button onclick="attachFile()" class="p-2 text-gray-500 hover:text-gray-700 transition-colors" title="Attach File">📎</button>
+                                    <button onclick="sendEmoji()" class="p-2 text-gray-500 hover:text-gray-700 transition-colors" title="Emoji">😊</button>
+                                    <input id="chatInput" type="text" placeholder="Type your message..." class="flex-1 p-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-green-500" onkeypress="handleChatKeyPress(event)">
+                                    <button onclick="sendChatMessage('${userId}')" class="bg-green-500 text-white p-3 rounded-full hover:bg-green-600 transition-colors transform hover:scale-105">➤</button>
+                                    <button onclick="recordVoice()" class="p-2 text-gray-500 hover:text-gray-700 transition-colors" title="Voice Message">🎤</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(chatInterface);
+                
+                // Store current chat
+                window.currentChatUser = userId;
+                window.currentChatData = user;
+                
+                // Focus on input
+                setTimeout(() => {
+                    document.getElementById('chatInput').focus();
+                }, 100);
+            }
+        }
+
+        function sendChatMessage(userId) {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message && userId) {
+                const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                
+                // Add message to UI
+                const messagesContainer = document.getElementById('chatMessages');
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'flex justify-end';
+                messageDiv.innerHTML = `
+                    <div class="bg-green-500 text-white rounded-2xl rounded-br-md p-3 max-w-xs shadow-sm">
+                        <p>${message}</p>
+                        <span class="text-xs text-green-100 mt-1 block">${time}</span>
+                    </div>
+                `;
+                messagesContainer.appendChild(messageDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+                input.value = '';
+                
+                // Show typing indicator and simulate response
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    simulateResponse(message, userId);
+                }, 1500 + Math.random() * 1000);
+            }
+        }
+
+        function simulateResponse(userMessage, userId) {
+            const responses = [
+                "Hello! How are you? 👋",
+                "That's really interesting! Tell me more",
+                "Haha, that was funny! 😄",
+                "Really? I didn't know that!",
+                "Thanks for telling me that",
+                "That's awesome! I'm so happy for you",
+                "I understand what you mean",
+                "That's a good point!",
+                "Wow, that's amazing! 🤩",
+                "Let me know if you need any help"
+            ];
+            
+            const response = responses[Math.floor(Math.random() * responses.length)];
+            const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            // Add response to UI
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'flex';
+            messageDiv.innerHTML = `
+                <div class="bg-white rounded-2xl rounded-bl-md p-3 max-w-xs shadow-sm">
+                    <p>${response}</p>
+                    <span class="text-xs text-gray-500 mt-1 block">${time}</span>
+                </div>
+            `;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) {
+                indicator.classList.remove('hidden');
+            }
+        }
+
+        function hideTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) {
+                indicator.classList.add('hidden');
+            }
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                if (window.currentChatUser) {
+                    sendChatMessage(window.currentChatUser);
+                }
+            }
+        }
+
+        function showUserMenu() {
+            const currentUser = JSON.parse(localStorage.getItem('chatAppUser'));
+            
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl p-6 max-w-sm w-full mx-4">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 ${currentUser.avatar} rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-4">👤</div>
+                        <h3 class="text-xl font-semibold">${currentUser.name}</h3>
+                        <p class="text-gray-500">${currentUser.phone}</p>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <button onclick="editProfile(); this.closest('.fixed').remove();" class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition-colors">
+                            Edit Profile
+                        </button>
+                        <button onclick="logoutUser(); this.closest('.fixed').remove();" class="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition-colors">
+                            Logout
+                        </button>
+                        <button onclick="this.closest('.fixed').remove()" class="w-full bg-gray-500 text-white py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        function editProfile() {
+            const currentUser = JSON.parse(localStorage.getItem('chatAppUser'));
+            
+            const newName = prompt('Enter new name:', currentUser.name);
+            if (newName && newName.trim()) {
+                currentUser.name = newName.trim();
+                localStorage.setItem('chatAppUser', JSON.stringify(currentUser));
+                
+                // Update in users list
+                let allUsers = JSON.parse(localStorage.getItem('chatAppUsers') || '[]');
+                const userIndex = allUsers.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    allUsers[userIndex] = currentUser;
+                    localStorage.setItem('chatAppUsers', JSON.stringify(allUsers));
+                }
+                
+                // Reload chat app
+                document.getElementById('chatInterface').remove();
+                openChatApp();
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('chatAppUser');
+            document.getElementById('chatInterface').remove();
+            openChatApp();
+        }
+
+        function makeCall() {
+            if (window.currentChatData) {
+                // Create call interface
+                const callModal = document.createElement('div');
+                callModal.className = 'fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50';
+                callModal.innerHTML = `
+                    <div class="text-center text-white">
+                        <div class="w-32 h-32 ${window.currentChatData.avatar} rounded-full flex items-center justify-center text-6xl mx-auto mb-6">👤</div>
+                        <h2 class="text-2xl font-bold mb-2">${window.currentChatData.name}</h2>
+                        <p class="text-lg mb-8">Calling...</p>
+                        <div class="flex space-x-4 justify-center">
+                            <button onclick="this.closest('.fixed').remove()" class="bg-red-500 text-white p-4 rounded-full hover:bg-red-600 transition-colors">
+                                📞 End Call
+                            </button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(callModal);
+                
+                // Auto end call after 5 seconds
+                setTimeout(() => {
+                    if (document.body.contains(callModal)) {
+                        callModal.remove();
+                    }
+                }, 5000);
+            }
+        }
+
+        function makeVideoCall() {
+            if (window.currentChatData) {
+                // Create video call interface
+                const videoModal = document.createElement('div');
+                videoModal.className = 'fixed inset-0 bg-black bg-opacity-95 flex items-center justify-center z-50';
+                videoModal.innerHTML = `
+                    <div class="text-center text-white">
+                        <div class="w-40 h-40 ${window.currentChatData.avatar} rounded-full flex items-center justify-center text-8xl mx-auto mb-6">👤</div>
+                        <h2 class="text-2xl font-bold mb-2">${window.currentChatData.name}</h2>
+                        <p class="text-lg mb-8">Video calling...</p>
+                        <div class="flex space-x-4 justify-center">
+                            <button onclick="this.closest('.fixed').remove()" class="bg-red-500 text-white p-4 rounded-full hover:bg-red-600 transition-colors">
+                                📹 End Video Call
+                            </button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(videoModal);
+                
+                // Auto end call after 7 seconds
+                setTimeout(() => {
+                    if (document.body.contains(videoModal)) {
+                        videoModal.remove();
+                    }
+                }, 7000);
+            }
+        }
+
+        function showChatInfo() {
+            if (window.currentChatData) {
+                const infoModal = document.createElement('div');
+                infoModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+                infoModal.innerHTML = `
+                    <div class="bg-white rounded-2xl p-6 max-w-sm w-full mx-4">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 ${window.currentChatData.avatar} rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-4">👤</div>
+                            <h3 class="text-xl font-semibold">${window.currentChatData.name}</h3>
+                            <p class="text-gray-500">${window.currentChatData.phone}</p>
+                            <p class="text-green-500 text-sm mt-2">Online</p>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <button onclick="makeCall(); this.closest('.fixed').remove();" class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition-colors">
+                                📞 Call
+                            </button>
+                            <button onclick="makeVideoCall(); this.closest('.fixed').remove();" class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition-colors">
+                                📹 Video Call
+                            </button>
+                            <button onclick="this.closest('.fixed').remove()" class="w-full bg-gray-500 text-white py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(infoModal);
+            }
+        }
+
+        function attachFile() {
+            const fileModal = document.createElement('div');
+            fileModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            fileModal.innerHTML = `
+                <div class="bg-white rounded-2xl p-6 max-w-sm w-full mx-4">
+                    <h3 class="text-lg font-semibold mb-4">Attach File</h3>
+                    <div class="grid grid-cols-3 gap-4">
+                        <button onclick="sendFileMessage('📷 Photo'); this.closest('.fixed').remove();" class="flex flex-col items-center p-4 border rounded-lg hover:bg-gray-50">
+                            <div class="text-2xl mb-2">📷</div>
+                            <span class="text-sm">Photo</span>
+                        </button>
+                        <button onclick="sendFileMessage('📹 Video'); this.closest('.fixed').remove();" class="flex flex-col items-center p-4 border rounded-lg hover:bg-gray-50">
+                            <div class="text-2xl mb-2">📹</div>
+                            <span class="text-sm">Video</span>
+                        </button>
+                        <button onclick="sendFileMessage('📄 Document'); this.closest('.fixed').remove();" class="flex flex-col items-center p-4 border rounded-lg hover:bg-gray-50">
+                            <div class="text-2xl mb-2">📄</div>
+                            <span class="text-sm">Document</span>
+                        </button>
+                        <button onclick="sendFileMessage('🎵 Audio'); this.closest('.fixed').remove();" class="flex flex-col items-center p-4 border rounded-lg hover:bg-gray-50">
+                            <div class="text-2xl mb-2">🎵</div>
+                            <span class="text-sm">Audio</span>
+                        </button>
+                        <button onclick="sendFileMessage('📍 Location'); this.closest('.fixed').remove();" class="flex flex-col items-center p-4 border rounded-lg hover:bg-gray-50">
+                            <div class="text-2xl mb-2">📍</div>
+                            <span class="text-sm">Location</span>
+                        </button>
+                        <button onclick="sendFileMessage('👤 Contact'); this.closest('.fixed').remove();" class="flex flex-col items-center p-4 border rounded-lg hover:bg-gray-50">
+                            <div class="text-2xl mb-2">👤</div>
+                            <span class="text-sm">Contact</span>
+                        </button>
+                    </div>
+                    <button onclick="this.closest('.fixed').remove()" class="w-full mt-4 bg-gray-500 text-white py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                        Cancel
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(fileModal);
+        }
+
+        function sendFileMessage(fileType) {
+            if (window.currentChatUser) {
+                const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                const messagesContainer = document.getElementById('chatMessages');
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'flex justify-end';
+                messageDiv.innerHTML = `
+                    <div class="bg-green-500 text-white rounded-2xl rounded-br-md p-3 max-w-xs shadow-sm">
+                        <p>${fileType} sent</p>
+                        <span class="text-xs text-green-100 mt-1 block">${time}</span>
+                    </div>
+                `;
+                messagesContainer.appendChild(messageDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+                // Simulate response
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    simulateResponse(`Thanks for sharing the ${fileType}!`, window.currentChatUser);
+                }, 1500);
+            }
+        }
+
+        function sendEmoji() {
+            const emojiModal = document.createElement('div');
+            emojiModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            emojiModal.innerHTML = `
+                <div class="bg-white rounded-2xl p-6 max-w-md w-full mx-4">
+                    <h3 class="text-lg font-semibold mb-4">Choose Emoji</h3>
+                    <div class="grid grid-cols-8 gap-2 max-h-64 overflow-y-auto">
+                        ${['😊', '😂', '❤️', '👍', '🎉', '🔥', '💯', '🙌', '👏', '🤔', '😍', '🥰', '😘', '😎', '🤗', '🤩', '😋', '😜', '🤪', '😇', '🙃', '😉', '😌', '😔', '😢', '😭', '😤', '😡', '🤬', '😱', '😨', '🤯'].map(emoji => 
+                            `<button onclick="insertEmoji('${emoji}'); this.closest('.fixed').remove();" class="text-2xl p-2 hover:bg-gray-100 rounded transition-colors">${emoji}</button>`
+                        ).join('')}
+                    </div>
+                    <button onclick="this.closest('.fixed').remove()" class="w-full mt-4 bg-gray-500 text-white py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                        Cancel
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(emojiModal);
+        }
+
+        function insertEmoji(emoji) {
+            const input = document.getElementById('chatInput');
+            if (input) {
+                input.value += emoji;
+                input.focus();
+            }
+        }
+
+        function recordVoice() {
+            const voiceModal = document.createElement('div');
+            voiceModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            voiceModal.innerHTML = `
+                <div class="bg-white rounded-2xl p-6 max-w-sm w-full mx-4 text-center">
+                    <div class="text-6xl mb-4 animate-pulse">🎤</div>
+                    <h3 class="text-lg font-semibold mb-2">Recording Voice Message</h3>
+                    <p class="text-gray-500 mb-6">Tap to stop recording</p>
+                    <div class="flex space-x-4 justify-center">
+                        <button onclick="sendVoiceMessage(); this.closest('.fixed').remove();" class="bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600 transition-colors">
+                            Send
+                        </button>
+                        <button onclick="this.closest('.fixed').remove()" class="bg-red-500 text-white px-6 py-2 rounded-lg hover:bg-red-600 transition-colors">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(voiceModal);
+        }
+
+        function sendVoiceMessage() {
+            if (window.currentChatUser) {
+                const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                const messagesContainer = document.getElementById('chatMessages');
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'flex justify-end';
+                messageDiv.innerHTML = `
+                    <div class="bg-green-500 text-white rounded-2xl rounded-br-md p-3 max-w-xs shadow-sm">
+                        <div class="flex items-center space-x-2">
+                            <span>🎤</span>
+                            <span>Voice message (0:05)</span>
+                        </div>
+                        <span class="text-xs text-green-100 mt-1 block">${time}</span>
+                    </div>
+                `;
+                messagesContainer.appendChild(messageDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+                // Simulate response
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    simulateResponse("Nice voice message! 🎤", window.currentChatUser);
+                }, 1500);
+            }
+        }
+
+        // AI Chat Functions
+        function sendAIMessage() {
+            const input = document.getElementById('aiMessageInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                addAIUserMessage(message);
+                input.value = '';
+                input.style.height = 'auto';
+                
+                // Show typing indicator
+                showAITyping();
+                
+                // Simulate AI response delay
+                setTimeout(() => {
+                    hideAITyping();
+                    addAIBotResponse(message);
+                }, 1500 + Math.random() * 1000);
+            }
+        }
+
+        function quickAIMessage(message) {
+            document.getElementById('aiMessageInput').value = message;
+            sendAIMessage();
+        }
+
+        function addAIUserMessage(message) {
+            const container = document.getElementById('aiChatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'flex items-start space-x-3 justify-end';
+            messageDiv.innerHTML = `
+                <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-2xl rounded-tr-md p-4 shadow-sm max-w-md">
+                    <p>${message}</p>
+                    <span class="text-xs text-blue-100 mt-2 block">Just now</span>
+                </div>
+                <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-sm">
+                    👤
+                </div>
+            `;
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function addAIBotResponse(userMessage) {
+            const container = document.getElementById('aiChatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'flex items-start space-x-3';
+            
+            const aiResponses = {
+                "what can you help me with?": "I can assist you with a wide variety of tasks! I can help with writing, answering questions, creative projects, problem-solving, coding, math, language translation, and much more. Just ask me anything you're curious about! 🚀",
+                "tell me a joke": "Why don't scientists trust atoms? Because they make up everything! 😄 Would you like to hear another one?",
+                "help me write an email": "I'd be happy to help you write an email! Could you tell me: Who is it for? What's the purpose? Should it be formal or casual? Once I know these details, I can craft the perfect email for you! ✉️",
+                "explain quantum physics": "Quantum physics is fascinating! It's the study of matter and energy at the smallest scales. Key concepts include: particles can exist in multiple states simultaneously (superposition), particles can be instantly connected across distances (entanglement), and observing a particle changes its behavior. It's like nature's magic! ⚛️",
+                "hello": "Hello there! 👋 It's great to meet you! I'm excited to help you with whatever you need today. What's on your mind?",
+                "hi": "Hi! 👋 Great to see you! I'm your AI assistant and I'm here to help with anything you need. What would you like to explore today?",
+                "how are you": "I'm doing wonderfully, thank you for asking! 😊 I'm here and ready to help you with any questions or tasks you have. How are you doing today?",
+                "default": "That's an interesting question! While I'm a demo version with pre-programmed responses, a full AI assistant would analyze your message and provide detailed, helpful answers. Is there something specific I can help you explore? 🤔"
+            };
+            
+            const lowerMessage = userMessage.toLowerCase();
+            let response = aiResponses.default;
+            
+            // Find matching response
+            for (let key in aiResponses) {
+                if (lowerMessage.includes(key)) {
+                    response = aiResponses[key];
+                    break;
+                }
+            }
+            
+            messageDiv.innerHTML = `
+                <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-sm">
+                    🤖
+                </div>
+                <div class="bg-white rounded-2xl rounded-tl-md p-4 shadow-sm max-w-md border">
+                    <p class="text-gray-800 whitespace-pre-line">${response}</p>
+                    <span class="text-xs text-gray-500 mt-2 block">Just now</span>
+                </div>
+            `;
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showAITyping() {
+            document.getElementById('aiTypingIndicator').classList.remove('hidden');
+            const container = document.getElementById('aiChatContainer');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function hideAITyping() {
+            document.getElementById('aiTypingIndicator').classList.add('hidden');
+        }
+
+        function handleAIKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendAIMessage();
+            }
+        }
+
+        // Fully functional apps
+        function createMusicPlayer() {
+            const musicInterface = document.createElement('div');
+            musicInterface.id = 'musicInterface';
+            musicInterface.className = 'h-screen flex flex-col bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900';
+            musicInterface.innerHTML = `
+                <header class="bg-black/20 text-white p-4 backdrop-blur-sm">
+                    <div class="flex items-center justify-between max-w-6xl mx-auto">
+                        <button onclick="goBackToApps()" class="hover:bg-white/20 p-2 rounded-lg transition-colors">
+                            ← Back to A Apps
+                        </button>
+                        <h1 class="text-xl font-semibold">🎵 Music Player</h1>
+                        <button onclick="shuffleMusic()" class="bg-white/20 px-3 py-1 rounded-lg hover:bg-white/30 transition-colors">🔀 Shuffle</button>
+                    </div>
+                </header>
+                
+                <div class="flex-1 flex flex-col items-center justify-center text-white p-6">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 max-w-md w-full">
+                        <div class="text-center mb-6">
+                            <div id="albumArt" class="w-48 h-48 bg-gradient-to-br from-pink-500 to-purple-600 rounded-2xl mx-auto mb-4 flex items-center justify-center text-6xl">🎵</div>
+                            <h2 id="songTitle" class="text-2xl font-bold mb-2">Amazing Song</h2>
+                            <p id="artistName" class="text-white/70">Great Artist</p>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <div class="flex justify-between text-sm text-white/70 mb-2">
+                                <span id="currentTime">0:00</span>
+                                <span id="totalTime">3:45</span>
+                            </div>
+                            <div class="w-full bg-white/20 rounded-full h-2">
+                                <div id="progressBar" class="bg-white h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-center space-x-6">
+                            <button onclick="previousSong()" class="text-3xl hover:scale-110 transition-transform">⏮️</button>
+                            <button id="playPauseBtn" onclick="togglePlayPause()" class="text-5xl hover:scale-110 transition-transform">▶️</button>
+                            <button onclick="nextSong()" class="text-3xl hover:scale-110 transition-transform">⏭️</button>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mt-6">
+                            <button onclick="toggleRepeat()" id="repeatBtn" class="text-xl hover:scale-110 transition-transform opacity-50">🔁</button>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm">🔊</span>
+                                <input type="range" id="volumeSlider" min="0" max="100" value="75" class="w-20" onchange="changeVolume(this.value)">
+                            </div>
+                            <button onclick="toggleLike()" id="likeBtn" class="text-xl hover:scale-110 transition-transform">🤍</button>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 bg-white/10 backdrop-blur-sm rounded-2xl p-4 max-w-md w-full">
+                        <h3 class="font-semibold mb-3">Playlist</h3>
+                        <div id="playlist" class="space-y-2 max-h-32 overflow-y-auto">
+                            <div onclick="playSong(0)" class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white/10 cursor-pointer song-item active" data-index="0">
+                                <span class="text-sm">▶️</span>
+                                <div class="flex-1">
+                                    <div class="font-medium">Amazing Song</div>
+                                    <div class="text-xs text-white/70">Great Artist</div>
+                                </div>
+                                <span class="text-xs text-white/70">3:45</span>
+                            </div>
+                            <div onclick="playSong(1)" class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white/10 cursor-pointer song-item" data-index="1">
+                                <span class="text-sm">🎵</span>
+                                <div class="flex-1">
+                                    <div class="font-medium">Beautiful Melody</div>
+                                    <div class="text-xs text-white/70">Awesome Band</div>
+                                </div>
+                                <span class="text-xs text-white/70">4:12</span>
+                            </div>
+                            <div onclick="playSong(2)" class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white/10 cursor-pointer song-item" data-index="2">
+                                <span class="text-sm">🎵</span>
+                                <div class="flex-1">
+                                    <div class="font-medium">Epic Beat</div>
+                                    <div class="text-xs text-white/70">Cool DJ</div>
+                                </div>
+                                <span class="text-xs text-white/70">2:58</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return musicInterface;
+        }
+
+        function createTaskManager() {
+            const taskInterface = document.createElement('div');
+            taskInterface.id = 'taskInterface';
+            taskInterface.className = 'h-screen flex flex-col bg-gradient-to-br from-green-400 to-blue-500';
+            taskInterface.innerHTML = `
+                <header class="bg-white/20 text-white p-4 backdrop-blur-sm">
+                    <div class="flex items-center justify-between max-w-4xl mx-auto">
+                        <button onclick="goBackToApps()" class="hover:bg-white/20 p-2 rounded-lg transition-colors">
+                            ← Back to A Apps
+                        </button>
+                        <h1 class="text-xl font-semibold">✅ Task Manager</h1>
+                        <button onclick="clearCompletedTasks()" class="bg-white/20 px-3 py-1 rounded-lg hover:bg-white/30 transition-colors">Clear Done</button>
+                    </div>
+                </header>
+                
+                <div class="flex-1 p-6 max-w-4xl mx-auto w-full">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <input id="newTaskInput" type="text" placeholder="Add a new task..." class="flex-1 p-3 bg-white/20 text-white placeholder-white/70 rounded-lg border-none focus:outline-none focus:ring-2 focus:ring-white/50" onkeypress="handleTaskKeyPress(event)">
+                            <button onclick="addNewTask()" class="bg-white text-green-500 px-6 py-3 rounded-lg hover:bg-white/90 transition-colors font-semibold">Add Task</button>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-white/10 rounded-xl p-4">
+                                <h3 class="text-white font-semibold mb-4 flex items-center">
+                                    <span class="w-3 h-3 bg-yellow-400 rounded-full mr-2"></span>
+                                    To Do (<span id="todoCount">3</span>)
+                                </h3>
+                                <div id="todoTasks" class="space-y-3">
+                                    <div class="bg-white/20 p-3 rounded-lg task-item" data-id="1">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-3">
+                                                <input type="checkbox" onchange="toggleTask(1)" class="w-4 h-4">
+                                                <span class="text-white">Complete project proposal</span>
+                                            </div>
+                                            <button onclick="deleteTask(1)" class="text-red-300 hover:text-red-100">🗑️</button>
+                                        </div>
+                                        <div class="text-xs text-white/70 mt-2">Due: Today</div>
+                                    </div>
+                                    <div class="bg-white/20 p-3 rounded-lg task-item" data-id="2">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-3">
+                                                <input type="checkbox" onchange="toggleTask(2)" class="w-4 h-4">
+                                                <span class="text-white">Review team feedback</span>
+                                            </div>
+                                            <button onclick="deleteTask(2)" class="text-red-300 hover:text-red-100">🗑️</button>
+                                        </div>
+                                        <div class="text-xs text-white/70 mt-2">Due: Tomorrow</div>
+                                    </div>
+                                    <div class="bg-white/20 p-3 rounded-lg task-item" data-id="3">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-3">
+                                                <input type="checkbox" onchange="toggleTask(3)" class="w-4 h-4">
+                                                <span class="text-white">Update documentation</span>
+                                            </div>
+                                            <button onclick="deleteTask(3)" class="text-red-300 hover:text-red-100">🗑️</button>
+                                        </div>
+                                        <div class="text-xs text-white/70 mt-2">Due: Next week</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white/10 rounded-xl p-4">
+                                <h3 class="text-white font-semibold mb-4 flex items-center">
+                                    <span class="w-3 h-3 bg-blue-400 rounded-full mr-2"></span>
+                                    In Progress (<span id="progressCount">0</span>)
+                                </h3>
+                                <div id="progressTasks" class="space-y-3">
+                                    <div class="text-white/50 text-center py-8">
+                                        <div class="text-4xl mb-2">⏳</div>
+                                        <p>No tasks in progress</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white/10 rounded-xl p-4">
+                                <h3 class="text-white font-semibold mb-4 flex items-center">
+                                    <span class="w-3 h-3 bg-green-400 rounded-full mr-2"></span>
+                                    Completed (<span id="completedCount">0</span>)
+                                </h3>
+                                <div id="completedTasks" class="space-y-3">
+                                    <div class="text-white/50 text-center py-8">
+                                        <div class="text-4xl mb-2">🎉</div>
+                                        <p>No completed tasks yet</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 bg-white/10 rounded-xl p-4">
+                            <h3 class="text-white font-semibold mb-3">Quick Stats</h3>
+                            <div class="grid grid-cols-3 gap-4 text-center">
+                                <div>
+                                    <div class="text-2xl font-bold text-yellow-300" id="totalTasks">3</div>
+                                    <div class="text-sm text-white/70">Total Tasks</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold text-green-300" id="completionRate">0%</div>
+                                    <div class="text-sm text-white/70">Completion Rate</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold text-blue-300" id="tasksToday">3</div>
+                                    <div class="text-sm text-white/70">Due Today</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return taskInterface;
+        }
+
+        function createWeatherApp() {
+            const weatherInterface = document.createElement('div');
+            weatherInterface.id = 'weatherInterface';
+            weatherInterface.className = 'h-screen flex flex-col bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600';
+            weatherInterface.innerHTML = `
+                <header class="bg-white/20 text-white p-4 backdrop-blur-sm">
+                    <div class="flex items-center justify-between max-w-6xl mx-auto">
+                        <button onclick="goBackToApps()" class="hover:bg-white/20 p-2 rounded-lg transition-colors">
+                            ← Back to A Apps
+                        </button>
+                        <h1 class="text-xl font-semibold">🌤️ Weather App</h1>
+                        <button onclick="refreshWeather()" class="bg-white/20 px-3 py-1 rounded-lg hover:bg-white/30 transition-colors">🔄 Refresh</button>
+                    </div>
+                </header>
+                
+                <div class="flex-1 p-6 max-w-4xl mx-auto w-full">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 mb-6">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <input id="cityInput" type="text" placeholder="Enter city name..." class="flex-1 p-3 bg-white/20 text-white placeholder-white/70 rounded-lg border-none focus:outline-none focus:ring-2 focus:ring-white/50" onkeypress="handleCityKeyPress(event)">
+                            <button onclick="searchWeather()" class="bg-white text-blue-500 px-6 py-3 rounded-lg hover:bg-white/90 transition-colors font-semibold">Search</button>
+                        </div>
+                        
+                        <div class="text-center mb-6">
+                            <div id="weatherIcon" class="text-8xl mb-4">☀️</div>
+                            <h2 id="cityName" class="text-3xl font-bold text-white mb-2">New York</h2>
+                            <p id="weatherDescription" class="text-xl text-white/80 mb-4">Sunny</p>
+                            <div id="temperature" class="text-6xl font-bold text-white mb-2">24°C</div>
+                            <p id="feelsLike" class="text-white/70">Feels like 26°C</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                            <div class="bg-white/10 rounded-xl p-4 text-center">
+                                <div class="text-2xl mb-2">💨</div>
+                                <div class="text-sm text-white/70">Wind</div>
+                                <div id="windSpeed" class="text-lg font-semibold text-white">12 km/h</div>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-4 text-center">
+                                <div class="text-2xl mb-2">💧</div>
+                                <div class="text-sm text-white/70">Humidity</div>
+                                <div id="humidity" class="text-lg font-semibold text-white">65%</div>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-4 text-center">
+                                <div class="text-2xl mb-2">👁️</div>
+                                <div class="text-sm text-white/70">Visibility</div>
+                                <div id="visibility" class="text-lg font-semibold text-white">10 km</div>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-4 text-center">
+                                <div class="text-2xl mb-2">🌡️</div>
+                                <div class="text-sm text-white/70">Pressure</div>
+                                <div id="pressure" class="text-lg font-semibold text-white">1013 hPa</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
+                        <h3 class="text-white font-semibold mb-4">7-Day Forecast</h3>
+                        <div id="forecast" class="grid grid-cols-1 md:grid-cols-7 gap-3">
+                            <div class="bg-white/10 rounded-lg p-3 text-center">
+                                <div class="text-sm text-white/70 mb-2">Today</div>
+                                <div class="text-2xl mb-2">☀️</div>
+                                <div class="text-sm text-white font-semibold">24°/18°</div>
+                            </div>
+                            <div class="bg-white/10 rounded-lg p-3 text-center">
+                                <div class="text-sm text-white/70 mb-2">Tomorrow</div>
+                                <div class="text-2xl mb-2">⛅</div>
+                                <div class="text-sm text-white font-semibold">22°/16°</div>
+                            </div>
+                            <div class="bg-white/10 rounded-lg p-3 text-center">
+                                <div class="text-sm text-white/70 mb-2">Wed</div>
+                                <div class="text-2xl mb-2">🌧️</div>
+                                <div class="text-sm text-white font-semibold">19°/14°</div>
+                            </div>
+                            <div class="bg-white/10 rounded-lg p-3 text-center">
+                                <div class="text-sm text-white/70 mb-2">Thu</div>
+                                <div class="text-2xl mb-2">🌦️</div>
+                                <div class="text-sm text-white font-semibold">21°/15°</div>
+                            </div>
+                            <div class="bg-white/10 rounded-lg p-3 text-center">
+                                <div class="text-sm text-white/70 mb-2">Fri</div>
+                                <div class="text-2xl mb-2">☀️</div>
+                                <div class="text-sm text-white font-semibold">25°/19°</div>
+                            </div>
+                            <div class="bg-white/10 rounded-lg p-3 text-center">
+                                <div class="text-sm text-white/70 mb-2">Sat</div>
+                                <div class="text-2xl mb-2">☀️</div>
+                                <div class="text-sm text-white font-semibold">27°/21°</div>
+                            </div>
+                            <div class="bg-white/10 rounded-lg p-3 text-center">
+                                <div class="text-sm text-white/70 mb-2">Sun</div>
+                                <div class="text-2xl mb-2">⛅</div>
+                                <div class="text-sm text-white font-semibold">23°/17°</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return weatherInterface;
+        }
+
+        function createCalculator() {
+            const calcInterface = document.createElement('div');
+            calcInterface.id = 'calcInterface';
+            calcInterface.className = 'h-screen flex flex-col bg-gradient-to-br from-gray-800 to-gray-900';
+            calcInterface.innerHTML = `
+                <header class="bg-black/20 text-white p-4">
+                    <div class="flex items-center justify-between max-w-md mx-auto">
+                        <button onclick="goBackToApps()" class="hover:bg-white/20 p-2 rounded-lg transition-colors">
+                            ← Back
+                        </button>
+                        <h1 class="text-xl font-semibold">🧮 Calculator</h1>
+                        <button onclick="clearCalculator()" class="bg-white/20 px-3 py-1 rounded-lg hover:bg-white/30 transition-colors">Clear</button>
+                    </div>
+                </header>
+                
+                <div class="flex-1 flex items-center justify-center p-6">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-6 max-w-sm w-full">
+                        <div class="bg-black/50 rounded-2xl p-4 mb-6">
+                            <div id="calcDisplay" class="text-right text-white text-3xl font-mono min-h-[3rem] flex items-center justify-end">0</div>
+                            <div id="calcHistory" class="text-right text-white/50 text-sm mt-2 min-h-[1rem]"></div>
+                        </div>
+                        
+                        <div class="grid grid-cols-4 gap-3">
+                            <button onclick="clearCalculator()" class="bg-red-500 hover:bg-red-600 text-white p-4 rounded-xl text-lg font-semibold transition-colors">C</button>
+                            <button onclick="deleteLast()" class="bg-orange-500 hover:bg-orange-600 text-white p-4 rounded-xl text-lg font-semibold transition-colors">⌫</button>
+                            <button onclick="inputOperator('/')" class="bg-blue-500 hover:bg-blue-600 text-white p-4 rounded-xl text-lg font-semibold transition-colors">÷</button>
+                            <button onclick="inputOperator('*')" class="bg-blue-500 hover:bg-blue-600 text-white p-4 rounded-xl text-lg font-semibold transition-colors">×</button>
+                            
+                            <button onclick="inputNumber('7')" class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-xl text-lg font-semibold transition-colors">7</button>
+                            <button onclick="inputNumber('8')" class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-xl text-lg font-semibold transition-colors">8</button>
+                            <button onclick="inputNumber('9')" class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-xl text-lg font-semibold transition-colors">9</button>
+                            <button onclick="inputOperator('-')" class="bg-blue-500 hover:bg-blue-600 text-white p-4 rounded-xl text-lg font-semibold transition-colors">−</button>
+                            
+                            <button onclick="inputNumber('4')" class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-xl text-lg font-semibold transition-colors">4</button>
+                            <button onclick="inputNumber('5')" class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-xl text-lg font-semibold transition-colors">5</button>
+                            <button onclick="inputNumber('6')" class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-xl text-lg font-semibold transition-colors">6</button>
+                            <button onclick="inputOperator('+')" class="bg-blue-500 hover:bg-blue-600 text-white p-4 rounded-xl text-lg font-semibold transition-colors">+</button>
+                            
+                            <button onclick="inputNumber('1')" class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-xl text-lg font-semibold transition-colors">1</button>
+                            <button onclick="inputNumber('2')" class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-xl text-lg font-semibold transition-colors">2</button>
+                            <button onclick="inputNumber('3')" class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-xl text-lg font-semibold transition-colors">3</button>
+                            <button onclick="calculate()" class="bg-green-500 hover:bg-green-600 text-white p-4 rounded-xl text-lg font-semibold transition-colors row-span-2">=</button>
+                            
+                            <button onclick="inputNumber('0')" class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-xl text-lg font-semibold transition-colors col-span-2">0</button>
+                            <button onclick="inputNumber('.')" class="bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-xl text-lg font-semibold transition-colors">.</button>
+                        </div>
+                        
+                        <div class="mt-4 text-center">
+                            <div class="text-white/70 text-sm">
+                                <div class="mb-2">Recent Calculations:</div>
+                                <div id="calcRecent" class="space-y-1 max-h-20 overflow-y-auto text-xs">
+                                    <div>12 + 8 = 20</div>
+                                    <div>45 × 2 = 90</div>
+                                    <div>100 ÷ 4 = 25</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return calcInterface;
+        }
+
+        function createNotesApp() {
+            const notesInterface = document.createElement('div');
+            notesInterface.id = 'notesInterface';
+            notesInterface.className = 'h-screen flex flex-col bg-gradient-to-br from-yellow-400 to-orange-500';
+            notesInterface.innerHTML = `
+                <header class="bg-white/20 text-white p-4 backdrop-blur-sm">
+                    <div class="flex items-center justify-between max-w-6xl mx-auto">
+                        <button onclick="goBackToApps()" class="hover:bg-white/20 p-2 rounded-lg transition-colors">
+                            ← Back to A Apps
+                        </button>
+                        <h1 class="text-xl font-semibold">📝 Notes App</h1>
+                        <button onclick="createNewNote()" class="bg-white/20 px-4 py-2 rounded-lg hover:bg-white/30 transition-colors">+ New Note</button>
+                    </div>
+                </header>
+                
+                <div class="flex-1 flex max-w-6xl mx-auto w-full">
+                    <div class="w-1/3 bg-white/10 backdrop-blur-sm p-4">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-white font-semibold">My Notes</h3>
+                            <span id="notesCount" class="text-white/70 text-sm">3 notes</span>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <input id="searchNotes" type="text" placeholder="Search notes..." class="w-full p-2 bg-white/20 text-white placeholder-white/70 rounded-lg border-none focus:outline-none focus:ring-2 focus:ring-white/50" oninput="searchNotes()">
+                        </div>
+                        
+                        <div id="notesList" class="space-y-3 max-h-96 overflow-y-auto">
+                            <div onclick="selectNote(1)" class="bg-white/20 p-3 rounded-lg cursor-pointer hover:bg-white/30 transition-colors note-item active" data-id="1">
+                                <div class="text-white font-semibold mb-1">Meeting Notes</div>
+                                <div class="text-white/70 text-sm mb-2">Discussed project timeline and deliverables...</div>
+                                <div class="text-white/50 text-xs">2 hours ago</div>
+                            </div>
+                            <div onclick="selectNote(2)" class="bg-white/20 p-3 rounded-lg cursor-pointer hover:bg-white/30 transition-colors note-item" data-id="2">
+                                <div class="text-white font-semibold mb-1">Shopping List</div>
+                                <div class="text-white/70 text-sm mb-2">Milk, Bread, Eggs, Apples, Chicken...</div>
+                                <div class="text-white/50 text-xs">Yesterday</div>
+                            </div>
+                            <div onclick="selectNote(3)" class="bg-white/20 p-3 rounded-lg cursor-pointer hover:bg-white/30 transition-colors note-item" data-id="3">
+                                <div class="text-white font-semibold mb-1">Ideas</div>
+                                <div class="text-white/70 text-sm mb-2">App features, design improvements, new projects...</div>
+                                <div class="text-white/50 text-xs">3 days ago</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-1 bg-white flex flex-col">
+                        <div class="p-4 border-b flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <input id="noteTitle" type="text" value="Meeting Notes" class="text-xl font-semibold bg-transparent border-none focus:outline-none focus:ring-2 focus:ring-orange-500 rounded px-2 py-1" onchange="updateNoteTitle()">
+                            </div>
+                            <div class="flex space-x-2">
+                                <button onclick="formatText('bold')" class="p-2 hover:bg-gray-100 rounded-lg transition-colors" title="Bold">𝐁</button>
+                                <button onclick="formatText('italic')" class="p-2 hover:bg-gray-100 rounded-lg transition-colors" title="Italic">𝐼</button>
+                                <button onclick="formatText('underline')" class="p-2 hover:bg-gray-100 rounded-lg transition-colors" title="Underline">𝐔</button>
+                                <button onclick="saveNote()" class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors">Save</button>
+                                <button onclick="deleteCurrentNote()" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors">Delete</button>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-1 p-4">
+                            <textarea id="noteContent" class="w-full h-full resize-none border-none focus:outline-none text-gray-800 leading-relaxed" placeholder="Start writing your note here..." onchange="updateNoteContent()">Meeting Notes
+
+Date: Today
+Attendees: Team members
+
+Agenda:
+1. Project timeline review
+2. Resource allocation
+3. Next milestones
+
+Key Points:
+- Deadline moved to next month
+- Need additional developer
+- Design review scheduled for Friday
+
+Action Items:
+□ Update project plan
+□ Schedule design review
+□ Send meeting summary
+
+Notes:
+Great discussion about the project direction. Everyone is aligned on the goals and timeline.</textarea>
+                        </div>
+                        
+                        <div class="p-4 border-t bg-gray-50">
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <div>Last saved: <span id="lastSaved">2 hours ago</span></div>
+                                <div>Words: <span id="wordCount">45</span> | Characters: <span id="charCount">287</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return notesInterface;
+        }
+
+        function createFileManager() {
+            const fileInterface = document.createElement('div');
+            fileInterface.id = 'fileInterface';
+            fileInterface.className = 'h-screen flex flex-col bg-gradient-to-br from-indigo-500 to-purple-600';
+            fileInterface.innerHTML = `
+                <header class="bg-white/20 text-white p-4 backdrop-blur-sm">
+                    <div class="flex items-center justify-between max-w-6xl mx-auto">
+                        <button onclick="goBackToApps()" class="hover:bg-white/20 p-2 rounded-lg transition-colors">
+                            ← Back to A Apps
+                        </button>
+                        <h1 class="text-xl font-semibold">📁 File Manager</h1>
+                        <div class="flex space-x-2">
+                            <button onclick="createNewFolder()" class="bg-white/20 px-3 py-1 rounded-lg hover:bg-white/30 transition-colors">+ Folder</button>
+                            <button onclick="uploadFile()" class="bg-white/20 px-3 py-1 rounded-lg hover:bg-white/30 transition-colors">Upload</button>
+                        </div>
+                    </div>
+                </header>
+                
+                <div class="flex-1 flex max-w-6xl mx-auto w-full">
+                    <div class="w-1/4 bg-white/10 backdrop-blur-sm p-4">
+                        <h3 class="text-white font-semibold mb-4">Quick Access</h3>
+                        <div class="space-y-2">
+                            <div onclick="navigateToFolder('home')" class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white/20 cursor-pointer text-white">
+                                <span>🏠</span>
+                                <span>Home</span>
+                            </div>
+                            <div onclick="navigateToFolder('documents')" class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white/20 cursor-pointer text-white">
+                                <span>📄</span>
+                                <span>Documents</span>
+                            </div>
+                            <div onclick="navigateToFolder('pictures')" class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white/20 cursor-pointer text-white">
+                                <span>🖼️</span>
+                                <span>Pictures</span>
+                            </div>
+                            <div onclick="navigateToFolder('downloads')" class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white/20 cursor-pointer text-white">
+                                <span>⬇️</span>
+                                <span>Downloads</span>
+                            </div>
+                            <div onclick="navigateToFolder('music')" class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white/20 cursor-pointer text-white">
+                                <span>🎵</span>
+                                <span>Music</span>
+                            </div>
+                            <div onclick="navigateToFolder('videos')" class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white/20 cursor-pointer text-white">
+                                <span>🎬</span>
+                                <span>Videos</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <h4 class="text-white font-semibold mb-3">Storage</h4>
+                            <div class="bg-white/20 rounded-lg p-3">
+                                <div class="flex justify-between text-white text-sm mb-2">
+                                    <span>Used</span>
+                                    <span>45.2 GB / 100 GB</span>
+                                </div>
+                                <div class="w-full bg-white/20 rounded-full h-2">
+                                    <div class="bg-white h-2 rounded-full" style="width: 45%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-1 bg-white flex flex-col">
+                        <div class="p-4 border-b">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-2 text-gray-600">
+                                    <span onclick="navigateToFolder('home')" class="cursor-pointer hover:text-gray-800">Home</span>
+                                    <span>/</span>
+                                    <span id="currentPath" class="font-semibold">Documents</span>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="toggleView('grid')" id="gridViewBtn" class="p-2 bg-indigo-500 text-white rounded hover:bg-indigo-600 transition-colors">⊞</button>
+                                    <button onclick="toggleView('list')" id="listViewBtn" class="p-2 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 transition-colors">☰</button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3">
+                                <input id="searchFiles" type="text" placeholder="Search files..." class="flex-1 p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" oninput="searchFiles()">
+                                <select id="sortBy" onchange="sortFiles()" class="p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="name">Sort by Name</option>
+                                    <option value="date">Sort by Date</option>
+                                    <option value="size">Sort by Size</option>
+                                    <option value="type">Sort by Type</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-1 p-4 overflow-y-auto">
+                            <div id="fileGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                                <div onclick="openFile('report.pdf')" class="bg-gray-50 p-4 rounded-lg hover:bg-gray-100 cursor-pointer transition-colors text-center file-item" data-name="report.pdf" data-type="pdf" data-size="2.4 MB">
+                                    <div class="text-4xl mb-2">📄</div>
+                                    <div class="text-sm font-semibold text-gray-800">report.pdf</div>
+                                    <div class="text-xs text-gray-500">2.4 MB</div>
+                                </div>
+                                <div onclick="openFile('presentation.pptx')" class="bg-gray-50 p-4 rounded-lg hover:bg-gray-100 cursor-pointer transition-colors text-center file-item" data-name="presentation.pptx" data-type="pptx" data-size="5.1 MB">
+                                    <div class="text-4xl mb-2">📊</div>
+                                    <div class="text-sm font-semibold text-gray-800">presentation.pptx</div>
+                                    <div class="text-xs text-gray-500">5.1 MB</div>
+                                </div>
+                                <div onclick="openFile('budget.xlsx')" class="bg-gray-50 p-4 rounded-lg hover:bg-gray-100 cursor-pointer transition-colors text-center file-item" data-name="budget.xlsx" data-type="xlsx" data-size="1.8 MB">
+                                    <div class="text-4xl mb-2">📈</div>
+                                    <div class="text-sm font-semibold text-gray-800">budget.xlsx</div>
+                                    <div class="text-xs text-gray-500">1.8 MB</div>
+                                </div>
+                                <div onclick="openFolder('Projects')" class="bg-blue-50 p-4 rounded-lg hover:bg-blue-100 cursor-pointer transition-colors text-center file-item" data-name="Projects" data-type="folder">
+                                    <div class="text-4xl mb-2">📁</div>
+                                    <div class="text-sm font-semibold text-gray-800">Projects</div>
+                                    <div class="text-xs text-gray-500">Folder</div>
+                                </div>
+                                <div onclick="openFile('photo.jpg')" class="bg-gray-50 p-4 rounded-lg hover:bg-gray-100 cursor-pointer transition-colors text-center file-item" data-name="photo.jpg" data-type="jpg" data-size="3.2 MB">
+                                    <div class="text-4xl mb-2">🖼️</div>
+                                    <div class="text-sm font-semibold text-gray-800">photo.jpg</div>
+                                    <div class="text-xs text-gray-500">3.2 MB</div>
+                                </div>
+                                <div onclick="openFile('music.mp3')" class="bg-gray-50 p-4 rounded-lg hover:bg-gray-100 cursor-pointer transition-colors text-center file-item" data-name="music.mp3" data-type="mp3" data-size="4.7 MB">
+                                    <div class="text-4xl mb-2">🎵</div>
+                                    <div class="text-sm font-semibold text-gray-800">music.mp3</div>
+                                    <div class="text-xs text-gray-500">4.7 MB</div>
+                                </div>
+                                <div onclick="openFile('video.mp4')" class="bg-gray-50 p-4 rounded-lg hover:bg-gray-100 cursor-pointer transition-colors text-center file-item" data-name="video.mp4" data-type="mp4" data-size="15.3 MB">
+                                    <div class="text-4xl mb-2">🎬</div>
+                                    <div class="text-sm font-semibold text-gray-800">video.mp4</div>
+                                    <div class="text-xs text-gray-500">15.3 MB</div>
+                                </div>
+                                <div onclick="openFile('archive.zip')" class="bg-gray-50 p-4 rounded-lg hover:bg-gray-100 cursor-pointer transition-colors text-center file-item" data-name="archive.zip" data-type="zip" data-size="8.9 MB">
+                                    <div class="text-4xl mb-2">🗜️</div>
+                                    <div class="text-sm font-semibold text-gray-800">archive.zip</div>
+                                    <div class="text-xs text-gray-500">8.9 MB</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 border-t bg-gray-50">
+                            <div class="flex items-center justify-between text-sm text-gray-500">
+                                <div><span id="fileCount">8</span> items selected</div>
+                                <div>Total size: <span id="totalSize">41.4 MB</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return fileInterface;
+        }
+
+        function createCalendar() {
+            const calendarInterface = document.createElement('div');
+            calendarInterface.id = 'calendarInterface';
+            calendarInterface.className = 'h-screen flex flex-col bg-gradient-to-br from-red-400 to-pink-500';
+            calendarInterface.innerHTML = `
+                <header class="bg-white/20 text-white p-4 backdrop-blur-sm">
+                    <div class="flex items-center justify-between max-w-6xl mx-auto">
+                        <button onclick="goBackToApps()" class="hover:bg-white/20 p-2 rounded-lg transition-colors">
+                            ← Back to A Apps
+                        </button>
+                        <h1 class="text-xl font-semibold">📅 Calendar</h1>
+                        <div class="flex space-x-2">
+                            <button onclick="addEvent()" class="bg-white/20 px-4 py-2 rounded-lg hover:bg-white/30 transition-colors">+ Add Event</button>
+                            <button onclick="goToToday()" class="bg-white/20 px-3 py-2 rounded-lg hover:bg-white/30 transition-colors">Today</button>
+                        </div>
+                    </div>
+                </header>
+                
+                <div class="flex-1 flex max-w-6xl mx-auto w-full">
+                    <div class="w-1/4 bg-white/10 backdrop-blur-sm p-4">
+                        <div class="mb-6">
+                            <h3 class="text-white font-semibold mb-3">Mini Calendar</h3>
+                            <div class="bg-white/20 rounded-lg p-3">
+                                <div class="flex items-center justify-between mb-3">
+                                    <button onclick="previousMonth()" class="text-white hover:bg-white/20 p-1 rounded">‹</button>
+                                    <span id="miniMonthYear" class="text-white font-semibold">December 2024</span>
+                                    <button onclick="nextMonth()" class="text-white hover:bg-white/20 p-1 rounded">›</button>
+                                </div>
+                                <div class="grid grid-cols-7 gap-1 text-center text-xs">
+                                    <div class="text-white/70 p-1">S</div>
+                                    <div class="text-white/70 p-1">M</div>
+                                    <div class="text-white/70 p-1">T</div>
+                                    <div class="text-white/70 p-1">W</div>
+                                    <div class="text-white/70 p-1">T</div>
+                                    <div class="text-white/70 p-1">F</div>
+                                    <div class="text-white/70 p-1">S</div>
+                                    <div id="miniCalendarDays" class="col-span-7 grid grid-cols-7 gap-1">
+                                        <!-- Days will be generated by JavaScript -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h3 class="text-white font-semibold mb-3">Upcoming Events</h3>
+                            <div class="space-y-3">
+                                <div class="bg-white/20 rounded-lg p-3">
+                                    <div class="text-white font-semibold text-sm">Team Meeting</div>
+                                    <div class="text-white/70 text-xs">Today, 2:00 PM</div>
+                                </div>
+                                <div class="bg-white/20 rounded-lg p-3">
+                                    <div class="text-white font-semibold text-sm">Project Deadline</div>
+                                    <div class="text-white/70 text-xs">Tomorrow, 5:00 PM</div>
+                                </div>
+                                <div class="bg-white/20 rounded-lg p-3">
+                                    <div class="text-white font-semibold text-sm">Client Call</div>
+                                    <div class="text-white/70 text-xs">Friday, 10:00 AM</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-white font-semibold mb-3">Calendars</h3>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-2 text-white">
+                                    <input type="checkbox" checked class="rounded">
+                                    <span class="w-3 h-3 bg-blue-400 rounded-full"></span>
+                                    <span class="text-sm">Work</span>
+                                </label>
+                                <label class="flex items-center space-x-2 text-white">
+                                    <input type="checkbox" checked class="rounded">
+                                    <span class="w-3 h-3 bg-green-400 rounded-full"></span>
+                                    <span class="text-sm">Personal</span>
+                                </label>
+                                <label class="flex items-center space-x-2 text-white">
+                                    <input type="checkbox" class="rounded">
+                                    <span class="w-3 h-3 bg-purple-400 rounded-full"></span>
+                                    <span class="text-sm">Holidays</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-1 bg-white flex flex-col">
+                        <div class="p-4 border-b">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <button onclick="previousCalendarMonth()" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">‹</button>
+                                    <h2 id="currentMonthYear" class="text-2xl font-bold text-gray-800">December 2024</h2>
+                                    <button onclick="nextCalendarMonth()" class="p-2 hover:bg-gray-100 rounded-lg transition-colors">›</button>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="setView('month')" id="monthViewBtn" class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors">Month</button>
+                                    <button onclick="setView('week')" id="weekViewBtn" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors">Week</button>
+                                    <button onclick="setView('day')" id="dayViewBtn" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors">Day</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-1 overflow-y-auto">
+                            <div id="calendarGrid" class="h-full">
+                                <div class="grid grid-cols-7 border-b">
+                                    <div class="p-3 text-center font-semibold text-gray-600 border-r">Sunday</div>
+                                    <div class="p-3 text-center font-semibold text-gray-600 border-r">Monday</div>
+                                    <div class="p-3 text-center font-semibold text-gray-600 border-r">Tuesday</div>
+                                    <div class="p-3 text-center font-semibold text-gray-600 border-r">Wednesday</div>
+                                    <div class="p-3 text-center font-semibold text-gray-600 border-r">Thursday</div>
+                                    <div class="p-3 text-center font-semibold text-gray-600 border-r">Friday</div>
+                                    <div class="p-3 text-center font-semibold text-gray-600">Saturday</div>
+                                </div>
+                                <div id="calendarDays" class="grid grid-cols-7 flex-1">
+                                    <!-- Calendar days will be generated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return calendarInterface;
+        }
+
+        function createSettings() {
+            const settingsInterface = document.createElement('div');
+            settingsInterface.id = 'settingsInterface';
+            settingsInterface.className = 'h-screen flex flex-col bg-gradient-to-br from-gray-600 to-gray-800';
+            settingsInterface.innerHTML = `
+                <header class="bg-white/20 text-white p-4 backdrop-blur-sm">
+                    <div class="flex items-center justify-between max-w-6xl mx-auto">
+                        <button onclick="goBackToApps()" class="hover:bg-white/20 p-2 rounded-lg transition-colors">
+                            ← Back to A Apps
+                        </button>
+                        <h1 class="text-xl font-semibold">⚙️ Settings</h1>
+                        <button onclick="resetAllSettings()" class="bg-white/20 px-3 py-1 rounded-lg hover:bg-white/30 transition-colors">Reset All</button>
+                    </div>
+                </header>
+                
+                <div class="flex-1 flex max-w-6xl mx-auto w-full">
+                    <div class="w-1/4 bg-white/10 backdrop-blur-sm p-4">
+                        <h3 class="text-white font-semibold mb-4">Categories</h3>
+                        <div class="space-y-2">
+                            <div onclick="showSettingsCategory('general')" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/20 cursor-pointer text-white settings-category active" data-category="general">
+                                <span>⚙️</span>
+                                <span>General</span>
+                            </div>
+                            <div onclick="showSettingsCategory('appearance')" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/20 cursor-pointer text-white settings-category" data-category="appearance">
+                                <span>🎨</span>
+                                <span>Appearance</span>
+                            </div>
+                            <div onclick="showSettingsCategory('notifications')" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/20 cursor-pointer text-white settings-category" data-category="notifications">
+                                <span>🔔</span>
+                                <span>Notifications</span>
+                            </div>
+                            <div onclick="showSettingsCategory('privacy')" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/20 cursor-pointer text-white settings-category" data-category="privacy">
+                                <span>🔒</span>
+                                <span>Privacy</span>
+                            </div>
+                            <div onclick="showSettingsCategory('storage')" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/20 cursor-pointer text-white settings-category" data-category="storage">
+                                <span>💾</span>
+                                <span>Storage</span>
+                            </div>
+                            <div onclick="showSettingsCategory('about')" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/20 cursor-pointer text-white settings-category" data-category="about">
+                                <span>ℹ️</span>
+                                <span>About</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-1 bg-white">
+                        <div id="generalSettings" class="p-6 settings-panel">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-6">General Settings</h2>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                    <div>
+                                        <h3 class="font-semibold text-gray-800">Language</h3>
+                                        <p class="text-sm text-gray-600">Choose your preferred language</p>
+                                    </div>
+                                    <select onchange="changeLanguage(this.value)" class="p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500">
+                                        <option value="en">English</option>
+                                        <option value="es">Español</option>
+                                        <option value="fr">Français</option>
+                                        <option value="de">Deutsch</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                    <div>
+                                        <h3 class="font-semibold text-gray-800">Time Zone</h3>
+                                        <p class="text-sm text-gray-600">Set your local time zone</p>
+                                    </div>
+                                    <select onchange="changeTimezone(this.value)" class="p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500">
+                                        <option value="UTC">UTC</option>
+                                        <option value="EST">Eastern Time</option>
+                                        <option value="PST">Pacific Time</option>
+                                        <option value="GMT">Greenwich Mean Time</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                    <div>
+                                        <h3 class="font-semibold text-gray-800">Auto-save</h3>
+                                        <p class="text-sm text-gray-600">Automatically save your work</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer" onchange="toggleAutoSave(this.checked)">
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                    </label>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                    <div>
+                                        <h3 class="font-semibold text-gray-800">Default App</h3>
+                                        <p class="text-sm text-gray-600">App to open on startup</p>
+                                    </div>
+                                    <select onchange="setDefaultApp(this.value)" class="p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500">
+                                        <option value="home">Home Screen</option>
+                                        <option value="chat">Chat App</option>
+                                        <option value="notes">Notes App</option>
+                                        <option value="calendar">Calendar</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="appearanceSettings" class="p-6 settings-panel hidden">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-6">Appearance</h2>
+                            
+                            <div class="space-y-6">
+                                <div class="p-4 bg-gray-50 rounded-lg">
+                                    <h3 class="font-semibold text-gray-800 mb-3">Theme</h3>
+                                    <div class="grid grid-cols-3 gap-3">
+                                        <button onclick="setTheme('light')" class="p-3 bg-white border-2 border-gray-300 rounded-lg hover:border-gray-500 transition-colors theme-option active">
+                                            <div class="w-full h-8 bg-white border rounded mb-2"></div>
+                                            <span class="text-sm">Light</span>
+                                        </button>
+                                        <button onclick="setTheme('dark')" class="p-3 bg-gray-800 border-2 border-gray-300 rounded-lg hover:border-gray-500 transition-colors theme-option">
+                                            <div class="w-full h-8 bg-gray-800 border rounded mb-2"></div>
+                                            <span class="text-sm text-white">Dark</span>
+                                        </button>
+                                        <button onclick="setTheme('auto')" class="p-3 bg-gradient-to-r from-white to-gray-800 border-2 border-gray-300 rounded-lg hover:border-gray-500 transition-colors theme-option">
+                                            <div class="w-full h-8 bg-gradient-to-r from-white to-gray-800 border rounded mb-2"></div>
+                                            <span class="text-sm">Auto</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                    <div>
+                                        <h3 class="font-semibold text-gray-800">Font Size</h3>
+                                        <p class="text-sm text-gray-600">Adjust text size</p>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-sm">Small</span>
+                                        <input type="range" min="12" max="20" value="16" onchange="changeFontSize(this.value)" class="w-24">
+                                        <span class="text-sm">Large</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                    <div>
+                                        <h3 class="font-semibold text-gray-800">Animations</h3>
+                                        <p class="text-sm text-gray-600">Enable smooth animations</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer" onchange="toggleAnimations(this.checked)">
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="notificationsSettings" class="p-6 settings-panel hidden">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-6">Notifications</h2>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                    <div>
+                                        <h3 class="font-semibold text-gray-800">Push Notifications</h3>
+                                        <p class="text-sm text-gray-600">Receive notifications from apps</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer" onchange="toggleNotifications(this.checked)">
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                    </label>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                    <div>
+                                        <h3 class="font-semibold text-gray-800">Sound</h3>
+                                        <p class="text-sm text-gray-600">Play sound for notifications</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer" onchange="toggleNotificationSound(this.checked)">
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                    </label>
+                                </div>
+                                
+                                <div class="p-4 bg-gray-50 rounded-lg">
+                                    <h3 class="font-semibold text-gray-800 mb-3">App Notifications</h3>
+                                    <div class="space-y-3">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-gray-700">Chat App</span>
+                                            <input type="checkbox" checked class="rounded">
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-gray-700">Calendar</span>
+                                            <input type="checkbox" checked class="rounded">
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-gray-700">Task Manager</span>
+                                            <input type="checkbox" class="rounded">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="privacySettings" class="p-6 settings-panel hidden">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-6">Privacy & Security</h2>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                    <div>
+                                        <h3 class="font-semibold text-gray-800">Data Collection</h3>
+                                        <p class="text-sm text-gray-600">Allow anonymous usage data collection</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" class="sr-only peer" onchange="toggleDataCollection(this.checked)">
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                    </label>
+                                </div>
+                                
+                                <div class="p-4 bg-gray-50 rounded-lg">
+                                    <h3 class="font-semibold text-gray-800 mb-3">Clear Data</h3>
+                                    <div class="space-y-3">
+                                        <button onclick="clearCache()" class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600 transition-colors">Clear Cache</button>
+                                        <button onclick="clearCookies()" class="w-full bg-orange-500 text-white py-2 rounded-lg hover:bg-orange-600 transition-colors">Clear Cookies</button>
+                                        <button onclick="clearAllData()" class="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition-colors">Clear All Data</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="storageSettings" class="p-6 settings-panel hidden">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-6">Storage</h2>
+                            
+                            <div class="space-y-6">
+                                <div class="p-4 bg-gray-50 rounded-lg">
+                                    <h3 class="font-semibold text-gray-800 mb-3">Storage Usage</h3>
+                                    <div class="space-y-3">
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-gray-700">Chat App</span>
+                                            <span class="text-gray-600">2.3 MB</span>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-gray-700">Notes App</span>
+                                            <span class="text-gray-600">1.8 MB</span>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-gray-700">File Manager</span>
+                                            <span class="text-gray-600">45.2 MB</span>
+                                        </div>
+                                        <div class="flex justify-between items-center font-semibold">
+                                            <span class="text-gray-800">Total Used</span>
+                                            <span class="text-gray-800">49.3 MB</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="p-4 bg-gray-50 rounded-lg">
+                                    <div class="flex justify-between items-center mb-3">
+                                        <h3 class="font-semibold text-gray-800">Available Space</h3>
+                                        <span class="text-gray-600">950.7 MB remaining</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-3">
+                                        <div class="bg-blue-500 h-3 rounded-full" style="width: 5%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="aboutSettings" class="p-6 settings-panel hidden">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-6">About A Apps</h2>
+                            
+                            <div class="space-y-6">
+                                <div class="text-center p-6 bg-gray-50 rounded-lg">
+                                    <div class="text-6xl mb-4">📱</div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-2">A Apps</h3>
+                                    <p class="text-gray-600 mb-4">Version 1.0.0</p>
+                                    <p class="text-sm text-gray-500">Premium App Collection</p>
+                                </div>
+                                
+                                <div class="p-4 bg-gray-50 rounded-lg">
+                                    <h3 class="font-semibold text-gray-800 mb-3">System Information</h3>
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-600">Platform:</span>
+                                            <span class="text-gray-800">Web Browser</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-600">Last Updated:</span>
+                                            <span class="text-gray-800">December 2024</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-600">Build:</span>
+                                            <span class="text-gray-800">1.0.0-stable</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center">
+                                    <button onclick="checkForUpdates()" class="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition-colors">Check for Updates</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return settingsInterface;
+        }
+
+        // Add some interactive particles effect
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'fixed w-2 h-2 bg-white/30 rounded-full pointer-events-none';
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.top = window.innerHeight + 'px';
+            particle.style.animation = 'float-up 8s linear forwards';
+            
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 8000);
+        }
+
+        // Add floating particles animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float-up {
+                to {
+                    transform: translateY(-${window.innerHeight + 100}px) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Create particles periodically
+        setInterval(createParticle, 2000);
+
+        // Music Player Functions
+        let currentSong = 0;
+        let isPlaying = false;
+        let isRepeat = false;
+        let isLiked = false;
+        let currentProgress = 0;
+        let progressInterval;
+
+        const songs = [
+            { title: "Amazing Song", artist: "Great Artist", duration: "3:45" },
+            { title: "Beautiful Melody", artist: "Awesome Band", duration: "4:12" },
+            { title: "Epic Beat", artist: "Cool DJ", duration: "2:58" }
+        ];
+
+        function togglePlayPause() {
+            isPlaying = !isPlaying;
+            const btn = document.getElementById('playPauseBtn');
+            if (isPlaying) {
+                btn.textContent = '⏸️';
+                startProgress();
+            } else {
+                btn.textContent = '▶️';
+                stopProgress();
+            }
+        }
+
+        function startProgress() {
+            progressInterval = setInterval(() => {
+                currentProgress += 1;
+                if (currentProgress >= 100) {
+                    if (isRepeat) {
+                        currentProgress = 0;
+                    } else {
+                        nextSong();
+                    }
+                }
+                updateProgressBar();
+            }, 1000);
+        }
+
+        function stopProgress() {
+            clearInterval(progressInterval);
+        }
+
+        function updateProgressBar() {
+            const progressBar = document.getElementById('progressBar');
+            const currentTime = document.getElementById('currentTime');
+            if (progressBar) {
+                progressBar.style.width = currentProgress + '%';
+                const minutes = Math.floor((currentProgress * 225) / 60 / 100);
+                const seconds = Math.floor((currentProgress * 225) / 100) % 60;
+                currentTime.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            }
+        }
+
+        function nextSong() {
+            currentSong = (currentSong + 1) % songs.length;
+            playSong(currentSong);
+        }
+
+        function previousSong() {
+            currentSong = currentSong === 0 ? songs.length - 1 : currentSong - 1;
+            playSong(currentSong);
+        }
+
+        function playSong(index) {
+            currentSong = index;
+            currentProgress = 0;
+            const song = songs[index];
+            
+            document.getElementById('songTitle').textContent = song.title;
+            document.getElementById('artistName').textContent = song.artist;
+            document.getElementById('totalTime').textContent = song.duration;
+            
+            // Update playlist
+            document.querySelectorAll('.song-item').forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+                const icon = item.querySelector('span');
+                icon.textContent = i === index ? '▶️' : '🎵';
+            });
+            
+            if (isPlaying) {
+                startProgress();
+            }
+        }
+
+        function shuffleMusic() {
+            const randomIndex = Math.floor(Math.random() * songs.length);
+            playSong(randomIndex);
+        }
+
+        function toggleRepeat() {
+            isRepeat = !isRepeat;
+            const btn = document.getElementById('repeatBtn');
+            btn.style.opacity = isRepeat ? '1' : '0.5';
+        }
+
+        function toggleLike() {
+            isLiked = !isLiked;
+            const btn = document.getElementById('likeBtn');
+            btn.textContent = isLiked ? '❤️' : '🤍';
+        }
+
+        function changeVolume(value) {
+            // Volume control simulation
+            console.log('Volume changed to:', value);
+        }
+
+        // Task Manager Functions
+        let taskIdCounter = 4;
+        let tasks = {
+            todo: [
+                { id: 1, title: "Complete project proposal", due: "Today" },
+                { id: 2, title: "Review team feedback", due: "Tomorrow" },
+                { id: 3, title: "Update documentation", due: "Next week" }
+            ],
+            progress: [],
+            completed: []
+        };
+
+        function addNewTask() {
+            const input = document.getElementById('newTaskInput');
+            const title = input.value.trim();
+            
+            if (title) {
+                const newTask = {
+                    id: taskIdCounter++,
+                    title: title,
+                    due: "Today"
+                };
+                
+                tasks.todo.push(newTask);
+                input.value = '';
+                updateTaskDisplay();
+            }
+        }
+
+        function handleTaskKeyPress(event) {
+            if (event.key === 'Enter') {
+                addNewTask();
+            }
+        }
+
+        function toggleTask(taskId) {
+            // Move task between columns
+            let task = null;
+            let fromColumn = null;
+            
+            // Find task
+            for (let column in tasks) {
+                const index = tasks[column].findIndex(t => t.id === taskId);
+                if (index !== -1) {
+                    task = tasks[column][index];
+                    fromColumn = column;
+                    tasks[column].splice(index, 1);
+                    break;
+                }
+            }
+            
+            if (task) {
+                if (fromColumn === 'todo') {
+                    tasks.progress.push(task);
+                } else if (fromColumn === 'progress') {
+                    tasks.completed.push(task);
+                } else {
+                    tasks.todo.push(task);
+                }
+                updateTaskDisplay();
+            }
+        }
+
+        function deleteTask(taskId) {
+            for (let column in tasks) {
+                const index = tasks[column].findIndex(t => t.id === taskId);
+                if (index !== -1) {
+                    tasks[column].splice(index, 1);
+                    break;
+                }
+            }
+            updateTaskDisplay();
+        }
+
+        function updateTaskDisplay() {
+            // Update counters
+            document.getElementById('todoCount').textContent = tasks.todo.length;
+            document.getElementById('progressCount').textContent = tasks.progress.length;
+            document.getElementById('completedCount').textContent = tasks.completed.length;
+            document.getElementById('totalTasks').textContent = tasks.todo.length + tasks.progress.length + tasks.completed.length;
+            
+            const completionRate = tasks.completed.length / (tasks.todo.length + tasks.progress.length + tasks.completed.length) * 100;
+            document.getElementById('completionRate').textContent = Math.round(completionRate) + '%';
+        }
+
+        function clearCompletedTasks() {
+            tasks.completed = [];
+            updateTaskDisplay();
+        }
+
+        // Weather App Functions
+        const weatherData = {
+            'new york': { temp: 24, desc: 'Sunny', icon: '☀️', wind: 12, humidity: 65 },
+            'london': { temp: 18, desc: 'Cloudy', icon: '☁️', wind: 8, humidity: 78 },
+            'tokyo': { temp: 28, desc: 'Partly Cloudy', icon: '⛅', wind: 15, humidity: 55 },
+            'paris': { temp: 22, desc: 'Clear', icon: '☀️', wind: 10, humidity: 60 }
+        };
+
+        function searchWeather() {
+            const input = document.getElementById('cityInput');
+            const city = input.value.toLowerCase().trim();
+            
+            if (weatherData[city]) {
+                const data = weatherData[city];
+                updateWeatherDisplay(input.value, data);
+            } else {
+                alert('Weather data not available for this city. Try: New York, London, Tokyo, or Paris');
+            }
+        }
+
+        function handleCityKeyPress(event) {
+            if (event.key === 'Enter') {
+                searchWeather();
+            }
+        }
+
+        function updateWeatherDisplay(cityName, data) {
+            document.getElementById('cityName').textContent = cityName;
+            document.getElementById('weatherIcon').textContent = data.icon;
+            document.getElementById('weatherDescription').textContent = data.desc;
+            document.getElementById('temperature').textContent = data.temp + '°C';
+            document.getElementById('feelsLike').textContent = `Feels like ${data.temp + 2}°C`;
+            document.getElementById('windSpeed').textContent = data.wind + ' km/h';
+            document.getElementById('humidity').textContent = data.humidity + '%';
+        }
+
+        function refreshWeather() {
+            const cityName = document.getElementById('cityName').textContent.toLowerCase();
+            if (weatherData[cityName]) {
+                // Simulate data refresh
+                const data = weatherData[cityName];
+                data.temp += Math.floor(Math.random() * 3) - 1; // Random temp change
+                updateWeatherDisplay(document.getElementById('cityName').textContent, data);
+            }
+        }
+
+        // Calculator Functions
+        let calcDisplay = '0';
+        let calcHistory = '';
+        let operator = null;
+        let waitingForOperand = false;
+
+        function inputNumber(num) {
+            const display = document.getElementById('calcDisplay');
+            
+            if (waitingForOperand) {
+                calcDisplay = num;
+                waitingForOperand = false;
+            } else {
+                calcDisplay = calcDisplay === '0' ? num : calcDisplay + num;
+            }
+            
+            display.textContent = calcDisplay;
+        }
+
+        function inputOperator(nextOperator) {
+            const inputValue = parseFloat(calcDisplay);
+            
+            if (operator && !waitingForOperand) {
+                const result = calculate();
+                calcDisplay = String(result);
+                document.getElementById('calcDisplay').textContent = calcDisplay;
+            }
+            
+            operator = nextOperator;
+            waitingForOperand = true;
+            
+            document.getElementById('calcHistory').textContent = calcDisplay + ' ' + nextOperator;
+        }
+
+        function calculate() {
+            const prev = parseFloat(document.getElementById('calcHistory').textContent);
+            const current = parseFloat(calcDisplay);
+            
+            if (operator === '+') return prev + current;
+            if (operator === '-') return prev - current;
+            if (operator === '*') return prev * current;
+            if (operator === '/') return prev / current;
+            
+            return current;
+        }
+
+        function clearCalculator() {
+            calcDisplay = '0';
+            calcHistory = '';
+            operator = null;
+            waitingForOperand = false;
+            
+            document.getElementById('calcDisplay').textContent = calcDisplay;
+            document.getElementById('calcHistory').textContent = calcHistory;
+        }
+
+        function deleteLast() {
+            calcDisplay = calcDisplay.slice(0, -1) || '0';
+            document.getElementById('calcDisplay').textContent = calcDisplay;
+        }
+
+        // Notes App Functions
+        let currentNoteId = 1;
+        let notes = {
+            1: { title: "Meeting Notes", content: "Meeting Notes\n\nDate: Today\nAttendees: Team members\n\nAgenda:\n1. Project timeline review\n2. Resource allocation\n3. Next milestones\n\nKey Points:\n- Deadline moved to next month\n- Need additional developer\n- Design review scheduled for Friday\n\nAction Items:\n□ Update project plan\n□ Schedule design review\n□ Send meeting summary\n\nNotes:\nGreat discussion about the project direction. Everyone is aligned on the goals and timeline." },
+            2: { title: "Shopping List", content: "Shopping List\n\n• Milk\n• Bread\n• Eggs\n• Apples\n• Chicken\n• Rice\n• Vegetables\n• Cheese\n• Yogurt\n• Coffee" },
+            3: { title: "Ideas", content: "Ideas\n\nApp Features:\n- Dark mode toggle\n- Voice notes\n- Collaboration tools\n- Export options\n\nDesign Improvements:\n- Better color scheme\n- Responsive layout\n- Accessibility features\n\nNew Projects:\n- Mobile app version\n- API integration\n- Cloud sync" }
+        };
+
+        function selectNote(noteId) {
+            currentNoteId = noteId;
+            const note = notes[noteId];
+            
+            document.getElementById('noteTitle').value = note.title;
+            document.getElementById('noteContent').value = note.content;
+            
+            // Update active note in sidebar
+            document.querySelectorAll('.note-item').forEach(item => {
+                item.classList.toggle('active', item.dataset.id == noteId);
+            });
+            
+            updateWordCount();
+        }
+
+        function createNewNote() {
+            const newId = Math.max(...Object.keys(notes).map(Number)) + 1;
+            notes[newId] = { title: "New Note", content: "" };
+            
+            // Add to sidebar
+            const notesList = document.getElementById('notesList');
+            const noteDiv = document.createElement('div');
+            noteDiv.onclick = () => selectNote(newId);
+            noteDiv.className = 'bg-white/20 p-3 rounded-lg cursor-pointer hover:bg-white/30 transition-colors note-item';
+            noteDiv.dataset.id = newId;
+            noteDiv.innerHTML = `
+                <div class="text-white font-semibold mb-1">New Note</div>
+                <div class="text-white/70 text-sm mb-2">Start writing...</div>
+                <div class="text-white/50 text-xs">Just now</div>
+            `;
+            notesList.insertBefore(noteDiv, notesList.firstChild);
+            
+            selectNote(newId);
+            updateNotesCount();
+        }
+
+        function updateNoteTitle() {
+            const title = document.getElementById('noteTitle').value;
+            notes[currentNoteId].title = title;
+            
+            // Update sidebar
+            const noteItem = document.querySelector(`[data-id="${currentNoteId}"]`);
+            if (noteItem) {
+                noteItem.querySelector('.text-white.font-semibold').textContent = title;
+            }
+        }
+
+        function updateNoteContent() {
+            const content = document.getElementById('noteContent').value;
+            notes[currentNoteId].content = content;
+            updateWordCount();
+        }
+
+        function updateWordCount() {
+            const content = document.getElementById('noteContent').value;
+            const words = content.trim().split(/\s+/).filter(word => word.length > 0).length;
+            const chars = content.length;
+            
+            document.getElementById('wordCount').textContent = words;
+            document.getElementById('charCount').textContent = chars;
+        }
+
+        function saveNote() {
+            document.getElementById('lastSaved').textContent = 'Just now';
+            alert('Note saved successfully!');
+        }
+
+        function deleteCurrentNote() {
+            if (confirm('Are you sure you want to delete this note?')) {
+                delete notes[currentNoteId];
+                
+                // Remove from sidebar
+                document.querySelector(`[data-id="${currentNoteId}"]`).remove();
+                
+                // Select first available note
+                const firstNoteId = Object.keys(notes)[0];
+                if (firstNoteId) {
+                    selectNote(parseInt(firstNoteId));
+                }
+                
+                updateNotesCount();
+            }
+        }
+
+        function updateNotesCount() {
+            document.getElementById('notesCount').textContent = Object.keys(notes).length + ' notes';
+        }
+
+        function searchNotes() {
+            const query = document.getElementById('searchNotes').value.toLowerCase();
+            document.querySelectorAll('.note-item').forEach(item => {
+                const title = item.querySelector('.text-white.font-semibold').textContent.toLowerCase();
+                const preview = item.querySelector('.text-white\\/70').textContent.toLowerCase();
+                const matches = title.includes(query) || preview.includes(query);
+                item.style.display = matches ? 'block' : 'none';
+            });
+        }
+
+        function formatText(format) {
+            const textarea = document.getElementById('noteContent');
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const selectedText = textarea.value.substring(start, end);
+            
+            if (selectedText) {
+                let formattedText = selectedText;
+                if (format === 'bold') formattedText = `**${selectedText}**`;
+                if (format === 'italic') formattedText = `*${selectedText}*`;
+                if (format === 'underline') formattedText = `_${selectedText}_`;
+                
+                textarea.value = textarea.value.substring(0, start) + formattedText + textarea.value.substring(end);
+                updateNoteContent();
+            }
+        }
+
+        // File Manager Functions
+        function navigateToFolder(folder) {
+            document.getElementById('currentPath').textContent = folder.charAt(0).toUpperCase() + folder.slice(1);
+            // Simulate folder navigation
+            alert(`Navigated to ${folder} folder`);
+        }
+
+        function createNewFolder() {
+            const name = prompt('Enter folder name:');
+            if (name) {
+                alert(`Created folder: ${name}`);
+            }
+        }
+
+        function uploadFile() {
+            alert('File upload dialog would open here');
+        }
+
+        function openFile(filename) {
+            alert(`Opening file: ${filename}`);
+        }
+
+        function openFolder(foldername) {
+            navigateToFolder(foldername.toLowerCase());
+        }
+
+        function toggleView(view) {
+            const gridBtn = document.getElementById('gridViewBtn');
+            const listBtn = document.getElementById('listViewBtn');
+            
+            if (view === 'grid') {
+                gridBtn.className = 'p-2 bg-indigo-500 text-white rounded hover:bg-indigo-600 transition-colors';
+                listBtn.className = 'p-2 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 transition-colors';
+            } else {
+                listBtn.className = 'p-2 bg-indigo-500 text-white rounded hover:bg-indigo-600 transition-colors';
+                gridBtn.className = 'p-2 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 transition-colors';
+            }
+        }
+
+        function searchFiles() {
+            const query = document.getElementById('searchFiles').value.toLowerCase();
+            document.querySelectorAll('.file-item').forEach(item => {
+                const name = item.dataset.name.toLowerCase();
+                item.style.display = name.includes(query) ? 'block' : 'none';
+            });
+        }
+
+        function sortFiles() {
+            const sortBy = document.getElementById('sortBy').value;
+            alert(`Files sorted by ${sortBy}`);
+        }
+
+        // Calendar Functions
+        let currentDate = new Date();
+
+        function addEvent() {
+            const title = prompt('Enter event title:');
+            if (title) {
+                const time = prompt('Enter time (e.g., 2:00 PM):');
+                if (time) {
+                    alert(`Event "${title}" added for ${time}`);
+                }
+            }
+        }
+
+        function goToToday() {
+            currentDate = new Date();
+            updateCalendarDisplay();
+        }
+
+        function previousMonth() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            updateCalendarDisplay();
+        }
+
+        function nextMonth() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            updateCalendarDisplay();
+        }
+
+        function previousCalendarMonth() {
+            previousMonth();
+        }
+
+        function nextCalendarMonth() {
+            nextMonth();
+        }
+
+        function setView(view) {
+            const monthBtn = document.getElementById('monthViewBtn');
+            const weekBtn = document.getElementById('weekViewBtn');
+            const dayBtn = document.getElementById('dayViewBtn');
+            
+            // Reset all buttons
+            [monthBtn, weekBtn, dayBtn].forEach(btn => {
+                btn.className = 'px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors';
+            });
+            
+            // Set active button
+            if (view === 'month') monthBtn.className = 'px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors';
+            if (view === 'week') weekBtn.className = 'px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors';
+            if (view === 'day') dayBtn.className = 'px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors';
+        }
+
+        function updateCalendarDisplay() {
+            const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            const monthYear = `${months[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+            
+            document.getElementById('currentMonthYear').textContent = monthYear;
+            document.getElementById('miniMonthYear').textContent = monthYear;
+        }
+
+        // Settings Functions
+        function showSettingsCategory(category) {
+            // Hide all panels
+            document.querySelectorAll('.settings-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            
+            // Show selected panel
+            document.getElementById(category + 'Settings').classList.remove('hidden');
+            
+            // Update active category
+            document.querySelectorAll('.settings-category').forEach(cat => {
+                cat.classList.toggle('active', cat.dataset.category === category);
+            });
+        }
+
+        function resetAllSettings() {
+            if (confirm('Are you sure you want to reset all settings to default?')) {
+                alert('All settings have been reset to default values');
+            }
+        }
+
+        function changeLanguage(lang) {
+            alert(`Language changed to: ${lang}`);
+        }
+
+        function changeTimezone(tz) {
+            alert(`Timezone changed to: ${tz}`);
+        }
+
+        function toggleAutoSave(enabled) {
+            alert(`Auto-save ${enabled ? 'enabled' : 'disabled'}`);
+        }
+
+        function setDefaultApp(app) {
+            alert(`Default app set to: ${app}`);
+        }
+
+        function setTheme(theme) {
+            document.querySelectorAll('.theme-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            alert(`Theme changed to: ${theme}`);
+        }
+
+        function changeFontSize(size) {
+            document.body.style.fontSize = size + 'px';
+        }
+
+        function toggleAnimations(enabled) {
+            alert(`Animations ${enabled ? 'enabled' : 'disabled'}`);
+        }
+
+        function toggleNotifications(enabled) {
+            alert(`Notifications ${enabled ? 'enabled' : 'disabled'}`);
+        }
+
+        function toggleNotificationSound(enabled) {
+            alert(`Notification sound ${enabled ? 'enabled' : 'disabled'}`);
+        }
+
+        function toggleDataCollection(enabled) {
+            alert(`Data collection ${enabled ? 'enabled' : 'disabled'}`);
+        }
+
+        function clearCache() {
+            alert('Cache cleared successfully');
+        }
+
+        function clearCookies() {
+            alert('Cookies cleared successfully');
+        }
+
+        function clearAllData() {
+            if (confirm('This will delete all your data. Are you sure?')) {
+                alert('All data cleared successfully');
+            }
+        }
+
+        function checkForUpdates() {
+            alert('You are using the latest version of A Apps!');
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97e7dc9ab31a4b93',t:'MTc1Nzc2ODc4NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
